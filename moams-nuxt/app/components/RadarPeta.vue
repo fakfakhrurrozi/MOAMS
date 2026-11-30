@@ -56,7 +56,7 @@ function gambar() {
       + `<span class="radar-popup-status st-lok-${r.status}">${esc(LABEL_STATUS_LOKASI[r.status])}</span><br>`
       + `${r.ok}/${r.produk} produk OK · ketersediaan efektif ${angka(r.rataEfektif)}`
       + (r.masalah[0] ? `<br><small>${esc(r.masalah[0].judul)}: ${esc(r.masalah[0].produk.slice(0, 3).join(', '))}</small>` : '')
-      + '<br><a href="#" class="radar-popup-buka">Lihat rincian →</a>'
+      + '<br><a href="#" class="radar-popup-buka">Lihat rincian produk</a>'
     const penanda = L.marker(pusatLokasi(lok), { icon: ikon, zIndexOffset: r.status === 'NORMAL' ? 0 : 500, keyboard: true, title: `${NAMA_JARINGAN[lok.jaringan]} ${lok.lokasi}` })
       .bindPopup(isiPopup, { maxWidth: 300 })
       .addTo(lapis)
@@ -136,7 +136,7 @@ onBeforeUnmount(() => { pengamatUkuran?.disconnect(); peta?.remove(); peta = nul
   position: absolute; z-index: 600; top: 10px; right: 10px; display: inline-flex; gap: 6px; align-items: center; padding: 6px 10px;
   color: var(--th-text-2, #334155); font-size: 12px; font-weight: 700; cursor: pointer;
   background: var(--th-surface-glass, rgba(255, 255, 255, 0.95)); border: 1px solid var(--line); border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
 }
 .radar-peta-semua svg { width: 14px; height: 14px; }
 .radar-peta-legenda {
@@ -145,18 +145,18 @@ onBeforeUnmount(() => { pengamatUkuran?.disconnect(); peta?.remove(); peta = nul
   background: var(--th-surface-glass, rgba(255, 255, 255, 0.94)); border: 1px solid var(--line); border-radius: 8px;
 }
 .radar-peta-legenda span { display: inline-flex; gap: 5px; align-items: center; }
-.radar-peta-legenda i { width: 11px; height: 11px; border-radius: 999px; display: inline-block; }
+.radar-peta-legenda i { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
 .radar-peta-legenda .pemisah, .radar-peta-legenda .petunjuk { color: var(--muted); font-weight: 600; }
 .radar-peta-legenda .petunjuk { flex-basis: 100%; }
 .leaflet-marker-icon.radar-penanda { background: none; border: 0; }
 .radar-penanda span {
-  display: grid; width: 22px; height: 22px; place-items: center; color: #fff; font-size: 12px; font-weight: 900; box-sizing: border-box;
-  border: 2px solid #fff; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.35); border-radius: 999px;
+  display: grid; width: 22px; height: 22px; place-items: center; color: #fff; font-size: 12px; font-weight: 700; box-sizing: border-box;
+  border: 2px solid #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3); border-radius: 999px;
 }
 .radar-penanda.bentuk-wajik span { border-radius: 4px; transform: rotate(45deg) scale(0.86); }
 .radar-penanda.bentuk-kotak span { border-radius: 5px; }
 .radar-penanda b {
-  position: absolute; left: 26px; top: 3px; white-space: nowrap; font-size: 11px; font-weight: 800; color: #0f172a; pointer-events: none;
+  position: absolute; left: 26px; top: 3px; white-space: nowrap; font-size: 11px; font-weight: 700; color: #0f172a; pointer-events: none;
   text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff;
 }
 html[data-theme='dark'] .radar-penanda b { color: #e2e8f0; text-shadow: 0 0 3px #0b1220, 0 0 3px #0b1220, 0 0 3px #0b1220; }
@@ -165,8 +165,7 @@ html[data-theme='dark'] .radar-penanda b { color: #e2e8f0; text-shadow: 0 0 3px 
 .st-lok-KRITIS, .radar-penanda.st-lok-KRITIS span { background: #dc2626; }
 .st-lok-TIDAK_TERBACA, .radar-penanda.st-lok-TIDAK_TERBACA span { background: #6b7280; }
 .st-lok-BELUM, .radar-penanda.st-lok-BELUM span { background: #94a3b8; }
-.radar-penanda.st-lok-KRITIS span { animation: radar-denyut 1.8s ease-out infinite; }
-@keyframes radar-denyut { 0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); } 100% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); } }
-@media (prefers-reduced-motion: reduce) { .radar-penanda.st-lok-KRITIS span { animation: none; } }
-.radar-popup-status { display: inline-block; margin: 3px 0; padding: 1px 8px; color: #fff; font-size: 11px; font-weight: 800; border-radius: 999px; }
+/* Lokasi bermasalah ditandai dengan bingkai tebal (tanpa animasi berdenyut). */
+.radar-penanda.st-lok-KRITIS span { box-shadow: 0 0 0 2px #dc2626, 0 1px 3px rgba(15, 23, 42, 0.3); }
+.radar-popup-status { display: inline-block; margin: 3px 0; padding: 1px 8px; color: #fff; font-size: 11px; font-weight: 700; border-radius: 4px; }
 </style>

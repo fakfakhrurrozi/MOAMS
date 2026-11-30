@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { RefreshCw, ChevronDown, ChevronRight } from 'lucide-vue-next'
-import { Activity, AlertTriangle, CheckCircle2, CircleOff, Clock3, FileWarning, FileX2, Gauge, ListChecks, Map as IkonPeta, PieChart, Radar, RadioTower, ServerCrash, TableProperties, TrendingDown, Waves } from 'lucide-vue-next'
 import { AMBANG_RADAR, LABEL_STATUS_SLOT, type JamRingkas, type SeriRingkas, type StatusSlot } from '~~/shared/radar-monitoring'
 import { LOKASI_RADAR } from '~~/shared/radar-lokasi'
 import { LABEL_STATUS_LOKASI, NAMA_JARINGAN, kelasPersen, ringkasJaringan, ringkasLokasi, urutBerat, type JenisMasalah, type RingkasLokasi } from '~~/shared/radar-ringkasan'
@@ -8,7 +7,7 @@ import { LABEL_STATUS_LOKASI, NAMA_JARINGAN, kelasPersen, ringkasJaringan, ringk
 /**
  * Monitoring Radar (HF Radar Array, HF Radar Monopoles, X-Band) dalam satu halaman:
  * 1. Gambaran umum: peta status lokasi dan pita 24 jam per lokasi.
- * 2. Ringkasan eksekutif: KPI, ringkasan per jaringan, dan daftar hal yang perlu perhatian.
+ * 2. Ringkasan (angka utama, tabel per jaringan) dan Kondisi per lokasi (peringkat, tren 7 hari, masalah).
  * 3. Rincian lengkap: isi data per produk (per berkas) dan ketersediaan per site
  *    (pengganti halaman Monitoring HF Radar lama).
  * Data dari pemeriksaan terjadwal layanan analisis (tiap 15 menit); halaman hanya
@@ -65,10 +64,27 @@ const lokasi = computed<RingkasLokasi[]>(() => ringkasLokasi(semuaSeri.value)
   .filter(l => tab.value === 'SEMUA' || l.jaringan === tab.value)
   .sort((a, b) => (urutanPeta.get(a.kunci) ?? 99) - (urutanPeta.get(b.kunci) ?? 99)))
 const jaringan = computed(() => ringkasJaringan(ringkasLokasi(semuaSeri.value)))
-const perhatian = computed(() => [...lokasi.value].filter(l => l.status !== 'NORMAL' && l.masalah.length).sort(urutBerat))
-const lokasiNormal = computed(() => lokasi.value.filter(l => l.status === 'NORMAL'))
-const IKON_JARINGAN = { ARRAY: RadioTower, MONO: Waves, XBAND: Radar } as const
-const IKON_MASALAH: Record<JenisMasalah, any> = { server: ServerCrash, tanpa: CircleOff, berhenti: CircleOff, terlambat: Clock3, rendah: TrendingDown, kosong: FileX2, sebagian: PieChart }
+// Semua lokasi, yang paling bermasalah di atas (tabel Kondisi per lokasi).
+const peringkat = computed(() => [...lokasi.value].sort(urutBerat))
+const artiMasalah = computed(() => {
+  const m = new Map<JenisMasalah, RingkasLokasi['masalah'][number]>()
+  for (const l of peringkat.value) for (const x of l.masalah) if (!m.has(x.jenis)) m.set(x.jenis, x)
+  return [...m.values()]
+})
+// Riwayat 7 hari: hanya membaca hasil pemeriksaan yang tersimpan.
+const { data: riwayat, pending: memuatRiwayat } = useFetch<any>('/api/radar/riwayat', {
+  query: computed(() => ({ sampai: tanggal.value, hari: 7 })), server: false, lazy: true
+})
+type HariRiwayat = { tanggal: string, persen: number | null, status: string | null }
+const riwayatPer = computed(() => new Map<string, { hari: HariRiwayat[] }>((riwayat.value?.lokasi || []).map((l: any) => [l.kunci, l])))
+const selisihKemarin = (kunci: string) => {
+  const h = riwayatPer.value.get(kunci)?.hari
+  const kini = h?.at(-1)?.persen
+  const lalu = h?.at(-2)?.persen
+  return kini == null || lalu == null ? null : Math.round((kini - lalu) * 10) / 10
+}
+const teksSelisih = (v: number | null) => v === null ? '-' : v === 0 ? '0' : `${v > 0 ? '+' : '−'}${angka(Math.abs(v))}`
+const hariPendek = (t: string) => new Date(`${t}T00:00:00Z`).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 /** Kalimat pembuka ringkasan eksekutif dan komposisi status lokasi. */
 const utama = computed(() => {
   const n = lokasi.value.length
@@ -81,7 +97,7 @@ const utama = computed(() => {
     : waspada ? `${waspada} dari ${n} lokasi perlu dipantau; tidak ada yang bermasalah.` : `Semua ${n} lokasi radar normal.`
   const terberat = [...lokasi.value].sort(urutBerat)[0]
   const keterangan = kritis && terberat
-    ? `Paling berat: ${namaLokasi(terberat)} (${terberat.masalah[0]?.judul.toLowerCase() || LABEL_STATUS_LOKASI[terberat.status].toLowerCase()}). Rincian setiap lokasi ada di kartu di bawah.`
+    ? `Paling berat: ${namaLokasi(terberat)} (${terberat.masalah[0]?.judul.toLowerCase() || LABEL_STATUS_LOKASI[terberat.status].toLowerCase()}). Rincian setiap lokasi ada di tabel Kondisi per lokasi.`
     : 'Lokasi normal mengirim berkas tepat waktu dan berkasnya berisi data.'
   return { nada, judul, keterangan, batang: [
     { kelas: 'st-lok-KRITIS', label: 'bermasalah', n: kritis },
@@ -91,19 +107,19 @@ const utama = computed(() => {
 })
 const kelasNilai = (p: number | null | undefined) => (p ?? 0) >= AMBANG_RADAR.okPersen ? 'ok' : (p ?? 0) >= AMBANG_RADAR.warningPersen ? 'warn' : 'bad'
 /** Kartu KPI dengan penjelasan arti angkanya. */
-const kpiJelas = computed(() => {
+const kpiJelas = computed<{ label: string, nilai: string, kelas: string, arti: string }[]>(() => {
   const k = data.value?.kpi
   if (!k) return []
   return [
-    { ikon: FileWarning, label: 'Ketersediaan berkas', nilai: `${angka(k.rataBerkas)}%`, persen: k.rataBerkas, kelas: '', kelasMeter: kelasPersen(k.rataBerkas),
+    { label: 'Ketersediaan berkas', nilai: `${angka(k.rataBerkas)}%`, kelas: '',
       arti: 'Berapa persen slot waktu yang sudah ada berkasnya (rata-rata semua produk).' },
-    { ikon: Gauge, label: 'Ketersediaan efektif', nilai: `${angka(k.rataEfektif)}%`, persen: k.rataEfektif, kelas: kelasNilai(k.rataEfektif), kelasMeter: kelasPersen(k.rataEfektif),
+    { label: 'Ketersediaan efektif', nilai: `${angka(k.rataEfektif)}%`, kelas: kelasNilai(k.rataEfektif),
       arti: 'Sama, tetapi hanya berkas yang benar-benar berisi data. Angka inilah yang menunjukkan data bisa dipakai.' },
-    { ikon: FileX2, label: 'Berkas masuk tapi kosong', nilai: k.berkasMasukKosong.toLocaleString('id-ID'), kelas: k.berkasMasukKosong ? 'warn' : 'ok',
+    { label: 'Berkas masuk tapi kosong', nilai: k.berkasMasukKosong.toLocaleString('id-ID'), kelas: k.berkasMasukKosong ? 'warn' : 'ok',
       arti: `Berkas yang tiba tetapi isinya 0 titik/vektor, rusak, atau cakupannya < ${AMBANG_RADAR.kosongPersen}% dari biasanya.` },
-    { ikon: Activity, label: 'Status produk', nilai: `${k.ok} OK · ${k.warning} · ${k.notOk}`, kelas: k.notOk ? 'bad' : k.warning ? 'warn' : 'ok',
-      arti: `Dari ${k.seri} produk: OK (≥ ${AMBANG_RADAR.okPersen}% efektif), WARNING (≥ ${AMBANG_RADAR.warningPersen}%), NOT OK (di bawahnya).` },
-    { ikon: Clock3, label: 'Offline · terlambat', nilai: `${k.offline ?? 0} · ${k.terlambat ?? 0}`, kelas: k.offline ? 'bad' : k.terlambat ? 'warn' : 'ok',
+    { label: 'Status produk', nilai: `${k.ok} / ${k.warning} / ${k.notOk}`, kelas: k.notOk ? 'bad' : k.warning ? 'warn' : 'ok',
+      arti: `OK / WARNING / NOT OK dari ${k.seri} produk. OK (≥ ${AMBANG_RADAR.okPersen}% efektif), WARNING (≥ ${AMBANG_RADAR.warningPersen}%), NOT OK (di bawahnya).` },
+    { label: 'Offline / terlambat', nilai: `${k.offline ?? 0} / ${k.terlambat ?? 0}`, kelas: k.offline ? 'bad' : k.terlambat ? 'warn' : 'ok',
       arti: 'Produk yang berkas terakhirnya sudah lebih dari 90 menit (offline) atau melewati batas normal (terlambat).' }
   ]
 })
@@ -112,7 +128,15 @@ const jamSekarang = computed(() => data.value?.tanggal === new Date().toISOStrin
 const judulPita = (l: RingkasLokasi, j: { jam: number, persen: number | null, kosong: number }) =>
   `${namaLokasi(l)} · ${String(j.jam).padStart(2, '0')}.00 UTC: ${j.persen === null ? 'belum waktunya' : `${j.persen}% slot berisi data`}${j.kosong ? `, ${j.kosong} slot berkas kosong` : ''}`
 
-const tabRincian = ref<'isi' | 'site'>(useRoute().query.tab === 'ketersediaan' ? 'site' : 'isi')
+const tabAwal = String(useRoute().query.tab || '')
+const tabRincian = ref<'isi' | 'site' | 'xband'>(tabAwal === 'ketersediaan' ? 'site' : tabAwal === 'xband' ? 'xband' : 'isi')
+// Panel X-Band (API monitoring) baru dimuat saat tabnya pertama kali dibuka.
+const xbandPernahDibuka = ref(tabRincian.value === 'xband')
+watch(tabRincian, (t) => { if (t === 'xband') xbandPernahDibuka.value = true })
+// Dibuka dari alamat lama (/performance/hf-radar, /performance/xband): langsung ke bagian rincian.
+onMounted(() => {
+  if (tabAwal) setTimeout(() => document.getElementById('rincian')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 600)
+})
 /** Dari peta, pita, atau daftar perhatian: buka lokasi itu di Rincian Lengkap. */
 function bukaLokasi(kunci: string) {
   tabRincian.value = 'isi'
@@ -305,8 +329,8 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
         <span>Tanggal (UTC)</span>
         <input v-model="tanggal" type="date" :max="batasTanggal" />
       </label>
-      <div class="radar-tabs" role="tablist">
-        <button v-for="t in TAB" :key="t.id" type="button" class="button" :class="tab === t.id ? 'primary' : 'ghost'" role="tab" :aria-selected="tab === t.id" @click="tab = t.id">{{ t.label }}</button>
+      <div class="tab-garis" role="tablist" aria-label="Jaringan">
+        <button v-for="t in TAB" :key="t.id" type="button" role="tab" :aria-selected="tab === t.id" @click="tab = t.id">{{ t.label }}</button>
       </div>
       <button class="button ghost" type="button" :disabled="memeriksa || data?.menghitung" @click="periksaSekarang()">
         <span v-if="memeriksa" class="putar" aria-hidden="true" /><RefreshCw v-else />{{ memeriksa ? 'Memeriksa...' : 'Periksa sekarang' }}
@@ -329,7 +353,10 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
     <template v-if="data?.seri">
       <!-- 1. Gambaran umum -->
       <section class="radar-bagian">
-        <div class="radar-bagian-judul"><IkonPeta /><div><h2>Gambaran Umum</h2><p class="muted">Warna penanda = kondisi lokasi hari ini. Pita = persentase slot per jam yang berkasnya berisi data. Klik lokasi untuk melihat rinciannya.</p></div></div>
+        <header class="bagian-kepala">
+          <h2>Gambaran umum</h2>
+          <span class="muted">Warna penanda adalah kondisi lokasi. Pita adalah persentase slot per jam yang berkasnya berisi data. Klik lokasi untuk rinciannya.</span>
+        </header>
         <div class="radar-gambaran">
           <ClientOnly>
             <RadarPeta :lokasi="lokasi" @pilih="bukaLokasi" />
@@ -351,92 +378,108 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
         </div>
       </section>
 
-      <!-- 2. Ringkasan eksekutif -->
+      <!-- 2. Ringkasan -->
       <section class="radar-bagian">
-        <div class="radar-bagian-judul"><ListChecks /><div><h2>Ringkasan Eksekutif</h2><p class="muted">Kondisi tanggal {{ data.tanggal }} (UTC) · diperiksa {{ waktuWib(data.dibuat) }}</p></div></div>
+        <header class="bagian-kepala">
+          <h2>Ringkasan</h2>
+          <span class="muted">Tanggal {{ data.tanggal }} (UTC), diperiksa {{ waktuWib(data.dibuat) }}</span>
+        </header>
+        <p class="kalimat-utama"><i class="kotak-status" :class="`st-lok-${utama.nada === 'buruk' ? 'KRITIS' : utama.nada === 'waspada' ? 'WASPADA' : 'NORMAL'}`" /><span><strong>{{ utama.judul }}</strong> {{ utama.keterangan }}</span></p>
 
-        <div class="ringkas-utama" :class="`nada-${utama.nada}`">
-          <div class="ringkas-utama-ikon"><component :is="utama.nada === 'baik' ? CheckCircle2 : AlertTriangle" /></div>
-          <div class="ringkas-utama-isi">
-            <strong>{{ utama.judul }}</strong>
-            <p>{{ utama.keterangan }}</p>
-            <div class="komposisi" role="img" :aria-label="utama.judul">
-              <span v-for="b in utama.batang" :key="b.kelas" :class="b.kelas" :style="{ flex: b.n }" :title="`${b.n} lokasi ${b.label}`">{{ b.n }} {{ b.label }}</span>
-            </div>
+        <dl class="angka-baris">
+          <div v-for="k in kpiJelas" :key="k.label">
+            <dt>{{ k.label }}</dt>
+            <dd :class="k.kelas">{{ k.nilai }}</dd>
+            <small>{{ k.arti }}</small>
           </div>
-        </div>
+        </dl>
 
-        <div class="kpi-jelas">
-          <article v-for="k in kpiJelas" :key="k.label" class="info-card">
-            <div class="kpi-jelas-kepala"><component :is="k.ikon" /><span>{{ k.label }}</span></div>
-            <strong :class="k.kelas">{{ k.nilai }}</strong>
-            <div v-if="k.persen !== undefined" class="kpi-meter"><i :class="k.kelasMeter" :style="{ width: `${Math.min(100, k.persen ?? 0)}%` }" /></div>
-            <p>{{ k.arti }}</p>
-          </article>
+        <div class="table-wrap polos tanpa-kartu">
+          <table class="tabel-polos">
+            <thead><tr><th>Jaringan</th><th class="num">Lokasi</th><th class="num">Normal</th><th class="num">Perlu dipantau</th><th class="num">Bermasalah</th><th>Rata-rata ketersediaan efektif</th></tr></thead>
+            <tbody>
+              <tr v-for="j in jaringan" :key="j.jaringan">
+                <td><strong>{{ j.nama }}</strong></td>
+                <td class="num">{{ j.lokasi }}</td>
+                <td class="num">{{ j.normal }}</td>
+                <td class="num" :class="{ warn: j.waspada }">{{ j.waspada }}</td>
+                <td class="num" :class="{ bad: j.kritis }">{{ j.kritis }}</td>
+                <td><span class="batang-nilai"><span class="batang"><i :class="kelasPersen(j.rataEfektif)" :style="{ width: `${Math.min(100, j.rataEfektif ?? 0)}%` }" /><b :style="{ left: `${AMBANG_RADAR.okPersen}%` }" /></span>{{ angka(j.rataEfektif) }}%</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </section>
 
-        <div class="radar-jaringan">
-          <article v-for="j in jaringan" :key="j.jaringan" class="info-card">
-            <div class="jaringan-kepala"><component :is="IKON_JARINGAN[j.jaringan]" /><strong>{{ j.nama }}</strong><span class="muted">{{ j.lokasi }} lokasi</span></div>
-            <div class="jaringan-angka">
-              <span class="ok"><b>{{ j.normal }}</b> normal</span><span class="warn"><b>{{ j.waspada }}</b> dipantau</span><span class="bad"><b>{{ j.kritis }}</b> bermasalah</span>
-            </div>
-            <div class="jaringan-batang" :title="`${j.normal} normal, ${j.waspada} perlu dipantau, ${j.kritis} bermasalah`">
-              <i class="st-lok-NORMAL" :style="{ flex: j.normal }" /><i class="st-lok-WASPADA" :style="{ flex: j.waspada }" /><i class="st-lok-KRITIS" :style="{ flex: j.kritis }" />
-            </div>
-            <small class="muted">Rata-rata ketersediaan efektif {{ angka(j.rataEfektif) }}%</small>
-          </article>
+      <section class="radar-bagian">
+        <header class="bagian-kepala">
+          <h2>Kondisi per lokasi</h2>
+          <span class="muted">Diurutkan dari yang paling bermasalah. Klik baris untuk membuka rincian produknya.</span>
+        </header>
+        <div class="table-wrap polos tanpa-kartu">
+          <table class="tabel-polos tabel-lokasi">
+            <thead>
+              <tr>
+                <th>Lokasi</th>
+                <th>Status</th>
+                <th>Ketersediaan efektif</th>
+                <th class="num" title="Selisih dengan hari sebelumnya (poin persen)">Vs kemarin</th>
+                <th>7 hari terakhir</th>
+                <th>Hari ini per jam (UTC)</th>
+                <th>Masalah</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="l in peringkat" :key="l.kunci" tabindex="0" @click="bukaLokasi(l.kunci)" @keydown.enter="bukaLokasi(l.kunci)">
+                <td><strong>{{ l.lokasi }}</strong><small class="cell-sub">{{ NAMA_JARINGAN[l.jaringan] }}</small></td>
+                <td class="nowrap"><span class="teks-status"><i class="kotak-status" :class="`st-lok-${l.status}`" />{{ LABEL_STATUS_LOKASI[l.status] }}</span></td>
+                <td class="nowrap">
+                  <span class="batang-nilai"><span class="batang"><i :class="kelasPersen(l.rataEfektif)" :style="{ width: `${Math.min(100, l.rataEfektif ?? 0)}%` }" /><b :style="{ left: `${AMBANG_RADAR.okPersen}%` }" /></span>{{ angka(l.rataEfektif) }}%</span>
+                  <small class="cell-sub">{{ l.ok }} dari {{ l.produk }} produk OK<template v-if="l.terakhirBerkas">, berkas terakhir {{ l.terakhirBerkas.slice(0, 5) }}</template></small>
+                </td>
+                <td class="num nowrap muted">{{ teksSelisih(selisihKemarin(l.kunci)) }}</td>
+                <td>
+                  <span v-if="riwayatPer.get(l.kunci)" class="tren">
+                    <i v-for="h in riwayatPer.get(l.kunci)!.hari" :key="h.tanggal" :class="kelasPersen(h.persen)" :title="`${hariPendek(h.tanggal)}: ${h.persen === null ? 'belum diperiksa' : `${angka(h.persen)}% efektif`}`" />
+                  </span>
+                  <span v-else-if="memuatRiwayat" class="muted">memuat</span>
+                  <span v-else class="muted">-</span>
+                </td>
+                <td><span class="pita-mini"><i v-for="j in l.jam" :key="j.jam" :class="[kelasPersen(j.persen), { kini: j.jam === jamSekarang }]" :title="judulPita(l, j)" /></span></td>
+                <td class="sel-masalah">
+                  <span v-if="!l.masalah.length" class="muted">Tidak ada</span>
+                  <span v-for="m in l.masalah" :key="m.jenis" class="masalah-baris" :title="m.keterangan">
+                    <strong :class="`m-${m.jenis}`">{{ m.judul }}</strong>
+                    <span v-if="m.produk.length" class="muted">: {{ m.produk.slice(0, 3).join(', ') }}<template v-if="m.produk.length > 3"> +{{ m.produk.length - 3 }}</template></span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-
-        <h3 class="subjudul"><AlertTriangle class="bad" />Perlu perhatian <span class="muted">({{ perhatian.length }} lokasi, paling berat di atas)</span></h3>
-        <p v-if="!perhatian.length" class="info-card muted">Tidak ada. Semua lokasi mengirim berkas tepat waktu dan berkasnya berisi data.</p>
-        <div v-else class="kartu-lokasi-grid">
-          <article v-for="l in perhatian" :key="l.kunci" class="kartu-lokasi" :class="`lok-${l.status}`">
-            <header>
-              <component :is="IKON_JARINGAN[l.jaringan]" class="kartu-lokasi-ikon" />
-              <div><strong>{{ l.lokasi }}</strong><small>{{ NAMA_JARINGAN[l.jaringan] }}</small></div>
-              <span class="status-pill" :class="`lok-${l.status}`">{{ LABEL_STATUS_LOKASI[l.status] }}</span>
-            </header>
-            <div class="kartu-lokasi-angka">
-              <div><strong>{{ angka(l.rataEfektif) }}%</strong><span>ketersediaan efektif</span></div>
-              <div class="kpi-meter"><i :class="kelasPersen(l.rataEfektif)" :style="{ width: `${Math.min(100, l.rataEfektif ?? 0)}%` }" /></div>
-              <small class="muted">{{ l.ok }} dari {{ l.produk }} produk OK<template v-if="l.terakhirBerkas"> · berkas terakhir {{ l.terakhirBerkas.slice(0, 5) }} UTC</template></small>
-            </div>
-            <div class="mini-pita" :title="`Pita 24 jam ${namaLokasi(l)}`">
-              <i v-for="j in l.jam" :key="j.jam" :class="kelasPersen(j.persen)" :title="judulPita(l, j)" />
-            </div>
-            <ul class="masalah">
-              <li v-for="m in l.masalah" :key="m.jenis" :class="`m-${m.jenis}`">
-                <component :is="IKON_MASALAH[m.jenis]" class="masalah-ikon" />
-                <div>
-                  <strong>{{ m.judul }}</strong>
-                  <p>{{ m.keterangan }}</p>
-                  <div v-if="m.produk.length" class="chip-produk">
-                    <span v-for="p in m.produk.slice(0, 6)" :key="p">{{ p }}</span>
-                    <span v-if="m.produk.length > 6" class="lainnya">+{{ m.produk.length - 6 }} lainnya</span>
-                  </div>
-                </div>
-              </li>
-            </ul>
-            <button type="button" class="button ghost kartu-lokasi-buka" @click="bukaLokasi(l.kunci)">Lihat rincian produk <ChevronRight /></button>
-          </article>
+        <div class="legenda-baris">
+          <span><i class="p-ok" />{{ AMBANG_RADAR.okPersen }}% ke atas</span><span><i class="p-warn" />{{ AMBANG_RADAR.warningPersen }}% ke atas</span>
+          <span><i class="p-low" />di bawah {{ AMBANG_RADAR.warningPersen }}%</span><span><i class="p-nol" />tidak ada data</span><span><i class="p-na" />belum waktunya atau belum diperiksa</span>
+          <span><b class="garis-ambang" />batas OK {{ AMBANG_RADAR.okPersen }}%</span>
         </div>
-
-        <h3 class="subjudul"><CheckCircle2 class="ok" />Normal <span class="muted">({{ lokasiNormal.length }} lokasi: semua produk tepat waktu dan berisi data)</span></h3>
-        <p v-if="!lokasiNormal.length" class="info-card muted">Belum ada lokasi yang seluruh produknya normal.</p>
-        <div v-else class="chip-normal">
-          <button v-for="l in lokasiNormal" :key="l.kunci" type="button" @click="bukaLokasi(l.kunci)">
-            <component :is="IKON_JARINGAN[l.jaringan]" />{{ namaLokasi(l) }}<b>{{ angka(l.rataEfektif) }}%</b>
-          </button>
-        </div>
+        <details v-if="artiMasalah.length" class="arti-masalah">
+          <summary>Arti setiap jenis masalah</summary>
+          <dl>
+            <template v-for="m in artiMasalah" :key="m.jenis"><dt :class="`m-${m.jenis}`">{{ m.judul }}</dt><dd>{{ m.keterangan }}</dd></template>
+          </dl>
+        </details>
       </section>
 
       <!-- 3. Rincian lengkap -->
       <section id="rincian" class="radar-bagian">
-        <div class="radar-bagian-judul"><TableProperties /><div><h2>Rincian Lengkap</h2><p class="muted">Isi data setiap produk sampai tingkat berkas, dan ketersediaan berkas per site.</p></div></div>
-        <div class="radar-tabs" role="tablist">
-          <button type="button" class="button" :class="tabRincian === 'isi' ? 'primary' : 'ghost'" role="tab" :aria-selected="tabRincian === 'isi'" @click="tabRincian = 'isi'">Isi data per produk</button>
-          <button type="button" class="button" :class="tabRincian === 'site' ? 'primary' : 'ghost'" role="tab" :aria-selected="tabRincian === 'site'" @click="tabRincian = 'site'">Ketersediaan per site</button>
+        <header class="bagian-kepala">
+          <h2>Rincian lengkap</h2>
+          <span class="muted">Isi data setiap produk sampai tingkat berkas, dan ketersediaan berkas per site.</span>
+        </header>
+        <div class="tab-garis" role="tablist">
+          <button type="button" role="tab" :aria-selected="tabRincian === 'isi'" @click="tabRincian = 'isi'">Isi data per produk</button>
+          <button type="button" role="tab" :aria-selected="tabRincian === 'site'" @click="tabRincian = 'site'">Ketersediaan per site</button>
+          <button type="button" role="tab" :aria-selected="tabRincian === 'xband'" @click="tabRincian = 'xband'">X-Band (API monitoring)</button>
         </div>
       </section>
 
@@ -453,9 +496,10 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
             <thead>
               <tr>
                 <th>Produk</th>
-                <th class="num">Berkas</th>
-                <th class="num">Efektif</th>
+                <th>Berkas</th>
+                <th>Efektif</th>
                 <th>Berkas terakhir (UTC)</th>
+                <th>Kedatangan</th>
                 <th>Status</th>
                 <th class="pita-kepala"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></th>
               </tr>
@@ -463,7 +507,7 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
             <tbody>
               <template v-for="g in grup" :key="g.kunci">
                 <tr :id="`grup-${g.kunci}`" class="grup" tabindex="0" :aria-expanded="grupBuka(g.kunci)" @click="alihGrup(g.kunci)" @keydown.enter="alihGrup(g.kunci)">
-                  <td colspan="6">
+                  <td colspan="7">
                     <component :is="grupBuka(g.kunci) ? ChevronDown : ChevronRight" class="ikon" />
                     {{ g.radar }} · {{ g.lokasi }}
                     <span class="grup-ringkas">
@@ -474,26 +518,33 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
                   </td>
                 </tr>
                 <template v-for="(s, i) in (grupBuka(g.kunci) ? g.tampil : [])" :key="s.id">
-                  <tr v-if="kelompokBaru(g, i)" class="subgrup"><td colspan="6">{{ s.kelompok }}</td></tr>
+                  <tr v-if="kelompokBaru(g, i)" class="subgrup"><td colspan="7">{{ s.kelompok }}</td></tr>
                   <tr class="baris" :class="{ terbuka: terbuka === s.id }" tabindex="0" @click="buka(s)" @keydown.enter="buka(s)">
                     <td>
-                      <component :is="terbuka === s.id ? ChevronDown : ChevronRight" class="ikon" />
-                      {{ s.produk }}
-                      <small v-if="s.tingkat === 'KETERSEDIAAN'" class="cell-sub">hanya keberadaan berkas (data pemeriksaan lama)</small>
-                      <small v-else-if="s.alasanUtama" class="cell-sub warn">{{ s.alasanUtama }}</small>
+                      <div class="produk-sel">
+                        <component :is="terbuka === s.id ? ChevronDown : ChevronRight" class="ikon" />
+                        <div>
+                          {{ s.produk }}
+                          <small v-if="s.tingkat === 'KETERSEDIAAN'" class="cell-sub">hanya keberadaan berkas (data pemeriksaan lama)</small>
+                          <small v-else-if="s.alasanUtama" class="cell-sub warn">{{ s.alasanUtama }}</small>
+                        </div>
+                      </div>
                     </td>
-                    <td class="num nowrap">{{ angka(s.persenBerkas) }}%<small class="cell-sub">{{ s.slotBerkas }}/{{ s.slotHarapan }} slot</small></td>
-                    <td class="num nowrap">
+                    <td class="angka-sel nowrap">{{ angka(s.persenBerkas) }}%<small class="cell-sub">{{ s.slotBerkas }}/{{ s.slotHarapan }} slot</small></td>
+                    <td class="angka-sel nowrap">
                       <template v-if="s.tingkat === 'ISI'"><strong>{{ angka(s.persenEfektif) }}%</strong><span v-if="selisihBesar(s)" class="warn" title="Banyak berkas masuk tetapi kosong"> ⚠</span><small class="cell-sub">{{ s.berkasKosong }} berkas kosong</small></template>
                       <span v-else class="muted">-</span>
                     </td>
-                    <td class="nowrap">
+                    <td class="angka-sel nowrap">
                       {{ s.terakhirBerkas?.slice(0, 5) || '-' }}
-                      <span v-if="s.statusTunda" class="status-pill mini" :class="kelasTunda(s.statusTunda)" :title="`${teksTunda(s.tundaMenit)} sejak berkas terakhir sampai pemeriksaan`">{{ LABEL_TUNDA[s.statusTunda] }}</span>
                       <small v-if="s.tundaMenit !== null && s.statusTunda !== 'ONLINE'" class="cell-sub warn">{{ s.terakhirBerkas ? `${teksTunda(s.tundaMenit)} lalu` : 'belum ada berkas hari ini' }}</small>
                       <small v-if="s.terakhirBerisi && s.terakhirBerkas !== s.terakhirBerisi" class="cell-sub warn">terakhir berisi {{ s.terakhirBerisi.slice(0, 5) }}</small>
                     </td>
-                    <td><span class="status-pill" :class="kelasStatus(s.status)">{{ s.status }}</span></td>
+                    <td>
+                      <span v-if="s.statusTunda" class="teks-status" :class="kelasTunda(s.statusTunda)" :title="`${teksTunda(s.tundaMenit)} sejak berkas terakhir sampai pemeriksaan`"><i class="kotak-status" />{{ LABEL_TUNDA[s.statusTunda] }}</span>
+                      <span v-else class="muted">-</span>
+                    </td>
+                    <td class="nowrap"><span class="teks-status" :class="kelasStatus(s.status)"><i class="kotak-status" />{{ s.status }}</span></td>
                     <td class="pita-sel">
                       <div class="pita">
                         <i v-for="j in s.jam" :key="j.jam" class="sel" :class="`st-${j.status}`" :title="judulJam(s, j)" />
@@ -501,7 +552,7 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
                     </td>
                   </tr>
                   <tr v-if="terbuka === s.id" class="rincian">
-                    <td colspan="6">
+                    <td colspan="7">
                       <div v-if="memuatRincian" class="skel-halaman" role="status" aria-label="Memuat rincian berkas">
                         <SkeletonBlok w="45%" h="14px" />
                         <SkeletonBlok h="120px" r="8px" />
@@ -557,6 +608,10 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
           </table>
         </div>
       </section>
+      <section v-if="xbandPernahDibuka" v-show="tabRincian === 'xband'" class="radar-xband">
+        <p class="muted">Ketersediaan berkas HRC X-Band per slot 10 menit, status per jam, dan riwayat 30 hari dari API monitoring (sebelumnya halaman Monitoring X-Band).</p>
+        <PerformanceXbandPanel />
+      </section>
       <section v-show="tabRincian === 'site'" class="info-card">
         <p class="muted">Jumlah slot waktu yang ada berkasnya dibanding yang diharapkan pada tanggal ini (mode tsunami: arus 96, gelombang/angin 72 per hari; mode oseanografi 48 per frekuensi; Monopoles dan X-Band 144 slot 10 menit). Status: OK ≥ {{ AMBANG_RADAR.okPersen }}%, WARNING ≥ {{ AMBANG_RADAR.warningPersen }}%.</p>
         <div v-if="tabelArray.length" class="table-wrap">
@@ -571,7 +626,7 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
                   <span v-else class="muted">-</span>
                 </td>
                 <td class="num"><strong>{{ angka(b.rata) }}%</strong></td>
-                <td><span class="status-pill" :class="kelasStatus(b.status)">{{ b.status }}</span></td>
+                <td class="nowrap"><span class="teks-status" :class="kelasStatus(b.status)"><i class="kotak-status" />{{ b.status }}</span></td>
               </tr>
             </tbody>
           </table>
@@ -585,7 +640,7 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
                 <td>{{ NAMA_JARINGAN[b.jaringan] }}</td><td>{{ b.lokasi }}</td><td>{{ b.unit }}</td>
                 <td class="nowrap"><template v-if="b.isi">{{ b.isi.slot }}/{{ b.isi.harapan }}<span class="mini-batang"><i :class="kelasPersen(b.isi.persen)" :style="{ width: `${Math.min(100, b.isi.persen ?? 0)}%` }" /></span></template></td>
                 <td class="num"><strong>{{ angka(b.rata) }}%</strong></td>
-                <td><span class="status-pill" :class="kelasStatus(b.status)">{{ b.status }}</span></td>
+                <td class="nowrap"><span class="teks-status" :class="kelasStatus(b.status)"><i class="kotak-status" />{{ b.status }}</span></td>
               </tr>
             </tbody>
           </table>
@@ -609,20 +664,12 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
 .radar-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
 .radar-toolbar label { display: grid; gap: 4px; }
 .radar-toolbar small { flex: 1 1 260px; }
-.radar-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-.radar-kpi { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.radar-kpi article { display: grid; gap: 4px; }
-.radar-kpi span { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; }
-.radar-kpi strong { font-size: 26px; }
-.radar-kpi strong span { font-size: inherit; text-transform: none; }
-.radar-kpi small { color: var(--muted); }
-@media (max-width: 960px) { .radar-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .radar-legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; font-size: 12px; color: var(--muted); }
 .radar-legenda span, .sel-teks { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 
 .radar-table { width: 100%; }
-.radar-table .num { text-align: right; }
+.radar-table th, .radar-table td { text-align: left; }
 .radar-table .cell-sub { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 500; }
 .radar-table .cell-sub.warn, .warn { color: var(--th-warn-text, #b45309); }
 .ok { color: var(--th-ok-text, #15803d); }
@@ -631,12 +678,16 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
 .radar-table tr.grup td { background: var(--th-surface-2, #f8fafc); font-weight: 700; padding-top: 10px; }
 .radar-table tr.grup:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 .grup-ringkas { margin-left: 10px; font-weight: 500; font-size: 12px; color: var(--muted); }
-.radar-table tr.subgrup td { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 8px 8px 4px 28px; }
+.radar-table tr.subgrup td { font-size: 11px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--muted); padding: 8px 8px 4px 28px; }
 .radar-alat { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; }
 .radar-alat .radar-legenda { flex: 1 1 420px; margin-bottom: 0; }
 .radar-cek { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
 .radar-cek input[type=checkbox] { width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; }
-.status-pill.mini { font-size: 10px; padding: 1px 6px; margin-left: 4px; vertical-align: 1px; }
+/* Pill keterlambatan dan status satu ukuran (revisi: ukuran pill berbeda-beda). */
+.radar-table .status-pill { min-width: 74px; }
+.produk-sel { display: flex; gap: 6px; align-items: flex-start; }
+.produk-sel .ikon { margin-top: 3px; flex: none; }
+.angka-sel { font-variant-numeric: tabular-nums; }
 .radar-table tr.baris { cursor: pointer; }
 .radar-table tr.baris:hover td, .radar-table tr.baris.terbuka td { background: var(--th-surface-2, #f8fafc); }
 .radar-table tr.baris:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
@@ -663,10 +714,10 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
 .rincian-kepala { display: grid; gap: 2px; margin-bottom: 8px; }
 .grafik { margin: 8px 0 12px; }
 .grafik svg { width: 100%; height: 140px; display: block; }
-.grafik-sumbu { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
+.grafik-sumbu { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
 .grafik .sumbu { stroke: #cbd5e1; stroke-width: 1; }
 .grafik .acuan { stroke: var(--muted, #64748b); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
-.grafik .label { font-size: 10px; fill: var(--muted, #64748b); }
+.grafik .label { font-size: 11px; fill: var(--muted, #64748b); }
 .bt-LENGKAP { fill: var(--ok, #15803d); }
 .bt-SEBAGIAN { fill: var(--warning, #d97706); }
 .bt-KOSONG { fill: var(--danger, #b42318); }
@@ -681,10 +732,6 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
 
 /* ---------------- bagian halaman */
 .radar-bagian { display: grid; gap: 12px; }
-.radar-bagian-judul { display: flex; gap: 10px; align-items: flex-start; margin-top: 6px; }
-.radar-bagian-judul > svg { width: 22px; height: 22px; margin-top: 3px; color: var(--primary); flex-shrink: 0; }
-.radar-bagian-judul h2 { margin: 0; font-size: 19px; }
-.radar-bagian-judul p { margin: 2px 0 0; font-size: 13px; }
 
 /* ---------------- gambaran umum */
 .radar-gambaran { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
@@ -696,7 +743,7 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
 .pita-lokasi-baris { width: 100%; padding: 4px; color: inherit; font: inherit; text-align: left; background: none; border: 0; border-radius: 6px; cursor: pointer; }
 .pita-lokasi-baris:hover, .pita-lokasi-baris:focus-visible { background: var(--th-surface-2, #f1f5f9); outline: none; }
 .pita-lokasi-nama { display: flex; gap: 6px; align-items: center; min-width: 0; font-size: 13px; font-weight: 700; white-space: nowrap; }
-.pita-lokasi-nama small { overflow: hidden; color: var(--muted); font-size: 10px; font-weight: 600; text-overflow: ellipsis; }
+.pita-lokasi-nama small { overflow: hidden; color: var(--muted); font-size: 11px; font-weight: 600; text-overflow: ellipsis; }
 .titik-status { width: 10px; height: 10px; border-radius: 999px; flex-shrink: 0; }
 .pita-lokasi-sel { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; }
 .pita-lokasi-sel i { height: 16px; border-radius: 3px; }
@@ -710,91 +757,78 @@ const ukuran = (b: number) => b >= 1048576 ? `${angka(b / 1048576)} MB` : b >= 1
 .p-nol { background: #dc2626; }
 .p-na { background: transparent; border: 1px dashed #cbd5e1; }
 
-/* ---------------- ringkasan eksekutif */
-.ringkas-utama { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border: 1px solid var(--th-line, #e8edf4); border-left-width: 6px; border-radius: 12px; background: var(--th-surface, #fff); }
-.ringkas-utama.nada-buruk { border-left-color: #dc2626; background: var(--th-tint-danger, #fef2f2); }
-.ringkas-utama.nada-waspada { border-left-color: #d97706; background: var(--th-tint-warn, #fffbeb); }
-.ringkas-utama.nada-baik { border-left-color: #16a34a; background: var(--th-tint-ok, #f0fdf4); }
-.ringkas-utama-ikon svg { width: 30px; height: 30px; }
-.nada-buruk .ringkas-utama-ikon { color: #dc2626; }
-.nada-waspada .ringkas-utama-ikon { color: #d97706; }
-.nada-baik .ringkas-utama-ikon { color: #16a34a; }
-.ringkas-utama-isi { display: grid; gap: 6px; flex: 1; min-width: 0; }
-.ringkas-utama-isi > strong { font-size: 18px; line-height: 1.3; }
-.ringkas-utama-isi > p { margin: 0; color: var(--th-text-2, #334155); font-size: 14px; }
-.komposisi { display: flex; gap: 3px; margin-top: 4px; overflow: hidden; border-radius: 8px; }
-.komposisi span { min-width: 0; padding: 5px 8px; overflow: hidden; color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; }
-
-.kpi-jelas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.kpi-jelas article { display: grid; gap: 6px; align-content: start; }
-.kpi-jelas-kepala { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
-.kpi-jelas-kepala svg { width: 16px; height: 16px; }
-.kpi-jelas strong { font-size: 24px; line-height: 1.1; }
-.kpi-jelas p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
-.kpi-meter { height: 7px; overflow: hidden; background: var(--skel-dasar); border-radius: 999px; }
-.kpi-meter i { display: block; height: 100%; border-radius: 999px; }
-
-.radar-jaringan { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.radar-jaringan article { display: grid; gap: 8px; }
-.jaringan-kepala { display: flex; gap: 8px; align-items: center; }
-.jaringan-kepala svg { width: 18px; height: 18px; color: var(--primary); }
-.jaringan-kepala .muted { margin-left: auto; font-size: 12px; }
-.jaringan-angka { display: flex; gap: 14px; font-size: 12px; font-weight: 700; }
-.jaringan-angka b { font-size: 20px; margin-right: 3px; }
-.jaringan-batang { display: flex; height: 10px; overflow: hidden; gap: 2px; background: var(--skel-dasar); border-radius: 999px; }
-.jaringan-batang i { min-width: 0; }
-
-.subjudul { display: flex; gap: 8px; align-items: center; margin: 10px 0 0; font-size: 16px; }
-.subjudul svg { width: 18px; height: 18px; }
-.subjudul .muted { font-size: 13px; font-weight: 600; }
-.kartu-lokasi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; align-items: start; }
-.kartu-lokasi { display: grid; gap: 12px; padding: 14px 16px; background: var(--th-surface, #fff); border: 1px solid var(--th-line, #e8edf4); border-top: 5px solid #94a3b8; border-radius: 12px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
-.kartu-lokasi.lok-KRITIS { border-top-color: #dc2626; }
-.kartu-lokasi.lok-WASPADA { border-top-color: #d97706; }
-.kartu-lokasi.lok-TIDAK_TERBACA { border-top-color: #6b7280; }
-.kartu-lokasi header { display: flex; gap: 10px; align-items: center; }
-.kartu-lokasi header > div { display: grid; flex: 1; min-width: 0; }
-.kartu-lokasi header strong { font-size: 16px; }
-.kartu-lokasi header small { color: var(--muted); font-size: 12px; }
-.kartu-lokasi-ikon { width: 22px; height: 22px; color: var(--primary); flex-shrink: 0; }
-.kartu-lokasi-angka { display: grid; gap: 5px; }
-.kartu-lokasi-angka > div:first-child { display: flex; gap: 8px; align-items: baseline; }
-.kartu-lokasi-angka strong { font-size: 26px; line-height: 1; }
-.kartu-lokasi-angka span { color: var(--muted); font-size: 12px; font-weight: 700; }
-.mini-pita { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; }
-.mini-pita i { height: 10px; border-radius: 2px; }
-.masalah { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.masalah li { display: flex; gap: 10px; align-items: flex-start; padding: 10px; background: var(--th-surface-2, #f8fafc); border-radius: 9px; }
-.masalah-ikon { width: 18px; height: 18px; margin-top: 1px; flex-shrink: 0; }
-.m-server .masalah-ikon, .m-tanpa .masalah-ikon, .m-berhenti .masalah-ikon { color: #dc2626; }
-.m-rendah .masalah-ikon, .m-kosong .masalah-ikon { color: #ea580c; }
-.m-terlambat .masalah-ikon, .m-sebagian .masalah-ikon { color: #d97706; }
-.masalah strong { font-size: 13px; }
-.masalah p { margin: 2px 0 0; color: var(--th-text-2, #334155); font-size: 12px; line-height: 1.45; }
-.chip-produk { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.chip-produk span { padding: 2px 8px; color: var(--th-text-2, #334155); font-size: 11px; font-weight: 700; background: var(--th-surface, #fff); border: 1px solid var(--th-line, #e2e8f0); border-radius: 999px; }
-.chip-produk .lainnya { color: var(--muted); border-style: dashed; }
-.kartu-lokasi-buka { justify-self: start; }
-.kartu-lokasi-buka svg { width: 15px; height: 15px; }
-.chip-normal { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip-normal button { display: inline-flex; gap: 6px; align-items: center; padding: 7px 12px; color: var(--th-text-2, #334155); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; background: var(--th-surface, #fff); border: 1px solid var(--th-line, #e2e8f0); border-left: 4px solid #16a34a; border-radius: 9px; }
-.chip-normal button:hover { border-color: #16a34a; }
-.chip-normal svg { width: 15px; height: 15px; color: var(--primary); }
-.chip-normal b { color: #16a34a; }
-.link-tombol { padding: 0; color: inherit; font: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
-.status-pill.lok-KRITIS { color: #fff; background: #dc2626; }
-.status-pill.lok-WASPADA { color: #fff; background: #d97706; }
-.status-pill.lok-TIDAK_TERBACA, .status-pill.lok-BELUM { color: #fff; background: #6b7280; }
+/* ---------------- ringkasan dan kondisi per lokasi (gaya polos: garis, bukan kartu) */
+.bagian-kepala { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.bagian-kepala h2 { margin: 0; font-size: 18px; }
+.bagian-kepala .muted { font-size: 13px; }
+.kalimat-utama { display: flex; gap: 10px; align-items: baseline; margin: 0; font-size: 14px; color: var(--th-text-2, #334155); }
+.kalimat-utama strong { color: var(--text); font-size: 16px; }
+.kotak-status { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 2px; background: #94a3b8; }
+.teks-status { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.teks-status.ACTIVE .kotak-status { background: #16a34a; }
+.teks-status.MAINTENANCE .kotak-status { background: #d97706; }
+.teks-status.INACTIVE .kotak-status { background: #dc2626; }
+.angka-baris { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.angka-baris > div { display: grid; gap: 2px; align-content: start; padding: 12px 16px; border-left: 1px solid var(--line); }
+.angka-baris > div:first-child { padding-left: 0; border-left: 0; }
+.angka-baris dt { color: var(--muted); font-size: 12px; font-weight: 600; }
+.angka-baris dd { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.angka-baris dd.ok, .angka-baris dd:not(.warn):not(.bad) { color: var(--text); }
+.angka-baris small { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.table-wrap.polos { padding: 0; border: 0; box-shadow: none; background: none; }
+.tabel-polos { width: 100%; border-collapse: collapse; }
+.tabel-polos th { padding: 8px 10px 8px 0; color: var(--muted); font-size: 12px; font-weight: 600; text-align: left; border-bottom: 1px solid var(--line); background: none; }
+.tabel-polos td { padding: 10px 10px 10px 0; vertical-align: top; border-bottom: 1px solid var(--th-line, #e8edf4); background: none; }
+.tabel-polos .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabel-lokasi tbody tr { cursor: pointer; }
+.tabel-lokasi tbody tr:hover td, .tabel-lokasi tbody tr:focus-visible td { background: var(--th-surface-2, #f8fafc); outline: none; }
+.tabel-lokasi td:first-child { padding-left: 4px; }
+.tabel-lokasi .cell-sub { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 400; }
+.batang-nilai { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.batang { position: relative; display: inline-block; width: 120px; height: 8px; background: var(--skel-dasar); border-radius: 2px; }
+.batang i { display: block; height: 100%; border-radius: 2px; }
+.batang b, .garis-ambang { position: absolute; top: -3px; width: 1px; height: 14px; background: var(--text); opacity: .55; }
+.garis-ambang { position: static; display: inline-block; vertical-align: middle; }
+.tren { display: inline-grid; grid-template-columns: repeat(7, 14px); gap: 3px; }
+.tren i { height: 14px; border-radius: 2px; }
+.pita-mini { display: inline-grid; grid-template-columns: repeat(24, 7px); gap: 1px; }
+.pita-mini i { height: 14px; border-radius: 1px; }
+.pita-mini i.kini { outline: 1px solid var(--text); outline-offset: 1px; }
+.sel-masalah { min-width: 260px; }
+.masalah-baris { display: block; font-size: 13px; line-height: 1.5; }
+.masalah-baris strong { font-weight: 600; }
+.m-server, .m-tanpa, .m-berhenti { color: var(--th-danger-text, #b42318); }
+.m-rendah, .m-kosong, .m-terlambat, .m-sebagian { color: var(--th-warn-text, #b45309); }
+.legenda-baris { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); }
+.legenda-baris span { display: inline-flex; gap: 6px; align-items: center; }
+.legenda-baris i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+.arti-masalah { font-size: 13px; }
+.arti-masalah summary { cursor: pointer; color: var(--primary); font-weight: 600; }
+.arti-masalah dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 10px 0 0; }
+.arti-masalah dt { font-weight: 600; }
+.arti-masalah dd { margin: 0; color: var(--th-text-2, #334155); }
+.tab-garis { display: flex; flex-wrap: wrap; gap: 0 20px; border-bottom: 1px solid var(--line); }
+.tab-garis button { margin-bottom: -1px; padding: 8px 0; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+.tab-garis button:hover { color: var(--text); }
+.tab-garis button[aria-selected=true] { color: var(--text); border-bottom-color: var(--primary); }
+.radar-toolbar .tab-garis { border-bottom: 0; }
+/* Warna sama dengan penanda peta (RadarPeta.vue). */
+.kotak-status.st-lok-NORMAL { background: #16a34a; }
+.kotak-status.st-lok-WASPADA { background: #d97706; }
+.kotak-status.st-lok-KRITIS { background: #dc2626; }
+.kotak-status.st-lok-TIDAK_TERBACA { background: #6b7280; }
+.kotak-status.st-lok-BELUM { background: #94a3b8; }
 
 /* ---------------- ketersediaan per site */
-.tabel-judul { margin: 14px 0 6px; font-size: 15px; }
+.tabel-judul { margin: 14px 0 6px; font-size: 16px; }
 .site-table tr.gabungan td { background: var(--th-surface-2, #f8fafc); font-weight: 700; }
 .mini-batang { display: inline-block; width: 46px; height: 6px; margin-left: 8px; overflow: hidden; vertical-align: middle; background: var(--skel-dasar); border-radius: 999px; }
 .mini-batang i { display: block; height: 100%; }
 
 @media (max-width: 1100px) {
   .radar-gambaran { grid-template-columns: minmax(0, 1fr); }
-  .kpi-jelas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .angka-baris { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .angka-baris > div { padding-left: 0; border-left: 0; border-bottom: 1px solid var(--th-line, #e8edf4); }
 }
 @media (max-width: 560px) {
   .pita-lokasi-kepala, .pita-lokasi-baris { grid-template-columns: 96px minmax(0, 1fr); }

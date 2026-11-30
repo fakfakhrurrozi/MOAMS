@@ -48,21 +48,91 @@ function efektif(item: AksesBaris): Tingkat {
 
 const calonUser = computed(() => (data.value?.users || []).filter((u: any) => u.active && !form.pengguna.some(p => p.username === u.username)))
 
-function tambah() {
+// Tambah dan Keluarkan langsung disimpan ke server (bukan hanya ke formulir), lalu baris tersimpan
+// ikut diperbarui tanpa memuat ulang seluruh formulir, supaya isian lain yang belum disimpan tidak hilang.
+const memprosesUser = ref('')
+function catatTersimpan(item: AksesBaris | null, username: string) {
+  const tersimpan = data.value?.pengaturan?.pengguna
+  if (!Array.isArray(tersimpan)) return
+  const sisa = tersimpan.filter((p: AksesBaris) => p.username !== username)
+  data.value.pengaturan.pengguna = item ? [...sisa, { ...item }] : sisa
+}
+async function tambah() {
   const user = (data.value?.users || []).find((u: any) => u.username === tambahUser.value)
   if (!user) return
-  form.pengguna.push({ username: user.username, nama: user.name, role: user.role, userAktif: user.active, tingkat: user.role === 'PUBLIC' ? 'BACA' : 'TULIS', aktif: true })
-  tambahUser.value = ''
+  memprosesUser.value = user.username
+  pesan.value = ''
+  galat.value = ''
+  try {
+    const r: any = await $fetch('/api/admin/mcp/pengguna', { method: 'POST', body: { username: user.username, aksi: 'tambah' } })
+    const baris: AksesBaris = { ...r.pengguna, nama: user.name, role: user.role, userAktif: user.active }
+    form.pengguna = [...form.pengguna.filter(p => p.username !== user.username), baris]
+    catatTersimpan(baris, user.username)
+    tambahUser.value = ''
+    pesan.value = `${user.name} (${user.username}) ditambahkan dan tersimpan. Pengguna ini sekarang bisa menghubungkan connector MOAMS.`
+    await muatLog()
+  } catch (error: any) {
+    galat.value = error?.data?.statusMessage || `Gagal menambahkan ${user.username}.`
+  } finally {
+    memprosesUser.value = ''
+  }
 }
 
 async function hapusAkses(item: AksesBaris) {
   if (!await confirmDialog({
     title: `Keluarkan ${item.username} dari MCP?`,
-    message: 'User tidak bisa lagi memakai connector MOAMS dari Claude/ChatGPT setelah pengaturan disimpan. Akun MOAMS-nya tidak terpengaruh.',
-    tone: 'warning', confirmLabel: 'Keluarkan'
+    message: 'Pengguna ini langsung tidak bisa memakai connector MOAMS dari Claude/ChatGPT. Akun MOAMS-nya tidak terpengaruh.',
+    tone: 'warning', confirmLabel: 'Keluarkan', ketik: item.username
   })) return
-  form.pengguna = form.pengguna.filter(p => p.username !== item.username)
+  memprosesUser.value = item.username
+  pesan.value = ''
+  galat.value = ''
+  try {
+    await $fetch('/api/admin/mcp/pengguna', { method: 'POST', body: { username: item.username, aksi: 'keluarkan' } })
+    form.pengguna = form.pengguna.filter(p => p.username !== item.username)
+    catatTersimpan(null, item.username)
+    pesan.value = `${item.username} dikeluarkan dari MCP.`
+    await muatLog()
+  } catch (error: any) {
+    galat.value = error?.data?.statusMessage || `Gagal mengeluarkan ${item.username}.`
+  } finally {
+    memprosesUser.value = ''
+  }
 }
+
+/** Perubahan di formulir yang belum disimpan (tingkat akses, status, klien, batas). */
+const ringkasForm = () => JSON.stringify({
+  aktif: form.aktif,
+  pengguna: [...form.pengguna].sort((a, b) => a.username.localeCompare(b.username)).map(p => [p.username, p.tingkat, p.aktif]),
+  klien: [form.klien.claude, form.klien.chatgpt, form.klien.redirectTambahan.split(/\s+/).filter(Boolean)],
+  batas: [Number(form.batasMassal), Number(form.simpanLogHari)]
+})
+const ringkasTersimpan = () => {
+  const p = data.value?.pengaturan
+  if (!p) return ''
+  return JSON.stringify({
+    aktif: p.aktif,
+    pengguna: [...p.pengguna].sort((a: AksesBaris, b: AksesBaris) => a.username.localeCompare(b.username)).map((x: AksesBaris) => [x.username, x.tingkat, x.aktif]),
+    klien: [p.klien.claude, p.klien.chatgpt, p.klien.redirectTambahan || []],
+    batas: [Number(p.batasMassal), Number(p.simpanLogHari)]
+  })
+}
+const belumDisimpan = computed(() => !!data.value?.pengaturan && ringkasForm() !== ringkasTersimpan())
+function jagaTinggal(e: BeforeUnloadEvent) {
+  if (!belumDisimpan.value) return
+  e.preventDefault()
+  e.returnValue = ''
+}
+onMounted(() => window.addEventListener('beforeunload', jagaTinggal))
+onBeforeUnmount(() => window.removeEventListener('beforeunload', jagaTinggal))
+onBeforeRouteLeave(async () => {
+  if (!belumDisimpan.value) return true
+  return await confirmDialog({
+    title: 'Tinggalkan tanpa menyimpan?',
+    message: 'Perubahan tingkat akses, status, klien, atau batas MCP belum disimpan dan akan hilang.',
+    tone: 'warning', confirmLabel: 'Tinggalkan'
+  })
+})
 
 async function simpan() {
   const penuh = form.pengguna.filter(p => p.aktif && efektif(p) === 'PENUH').map(p => p.username)
@@ -193,8 +263,9 @@ const AKSES_LABEL: Record<string, string> = { baca: 'Baca', tulis: 'Tulis', hapu
     <section class="form-panel">
       <div class="panel-heading"><h2>Akses Pengguna</h2></div>
       <p class="muted mcp-catatan">
-        Tingkat akses dibatasi role MOAMS: <b>Public</b> maksimal Baca, <b>Member</b> maksimal Baca &amp; tulis,
-        <b>Penuh</b> (hapus data dan aksi massal) hanya berlaku untuk <b>Superadmin</b>.
+        Tingkat akses dibatasi peran MOAMS: <b>Public</b> maksimal Baca, <b>Admin</b>, <b>UPT</b>, dan <b>Teknisi</b> maksimal Baca &amp; tulis,
+        <b>Penuh</b> (hapus data dan aksi massal) hanya berlaku untuk <b>Superadmin</b>. Pengguna yang ditambahkan
+        atau dikeluarkan langsung tersimpan; perubahan tingkat dan status perlu disimpan dengan tombol Simpan pengaturan.
       </p>
       <div class="table-wrap">
         <table>
@@ -213,7 +284,7 @@ const AKSES_LABEL: Record<string, string> = { baca: 'Baca', tulis: 'Tulis', hapu
               <td>
                 <div class="row-actions">
                   <button class="icon-button" type="button" title="Cabut koneksi aktif user ini" @click="cabut(item.username)"><ShieldOff /></button>
-                  <button class="icon-button danger" type="button" title="Keluarkan dari MCP" @click="hapusAkses(item)"><Trash2 /></button>
+                  <button class="icon-button danger" type="button" title="Keluarkan dari MCP" :disabled="memprosesUser === item.username" @click="hapusAkses(item)"><Trash2 /></button>
                 </div>
               </td>
             </tr>
@@ -226,7 +297,9 @@ const AKSES_LABEL: Record<string, string> = { baca: 'Baca', tulis: 'Tulis', hapu
           <option value="">Pilih user MOAMS…</option>
           <option v-for="u in calonUser" :key="u.username" :value="u.username">{{ u.name }} ({{ u.username }}, {{ roleLabel[u.role] }})</option>
         </select>
-        <button class="button ghost" type="button" :disabled="!tambahUser" @click="tambah"><UserPlus />Tambah</button>
+        <button class="button primary" type="button" :disabled="!tambahUser || !!memprosesUser" @click="tambah">
+          <span v-if="memprosesUser && memprosesUser === tambahUser" class="putar" aria-hidden="true" /><UserPlus v-else />Tambahkan ke MCP
+        </button>
       </div>
     </section>
 
@@ -253,8 +326,9 @@ const AKSES_LABEL: Record<string, string> = { baca: 'Baca', tulis: 'Tulis', hapu
         <p class="muted">Claude: <code v-for="u in data.redirect.claude" :key="u">{{ u }}</code></p>
         <p class="muted">ChatGPT: <code v-for="u in data.redirect.chatgpt" :key="u">{{ u }}</code></p>
       </details>
-      <div class="form-actions">
-        <button class="button primary" type="button" :disabled="menyimpan" @click="simpan"><span v-if="menyimpan" class="putar" aria-hidden="true" /><Save v-else />{{ menyimpan ? 'Menyimpan...' : 'Simpan Pengaturan' }}</button>
+      <div class="form-actions" :class="{ 'mcp-belum-simpan': belumDisimpan }">
+        <span v-if="belumDisimpan" class="mcp-penanda" role="status">Ada perubahan yang belum disimpan.</span>
+        <button class="button primary" type="button" :disabled="menyimpan || !belumDisimpan" @click="simpan"><span v-if="menyimpan" class="putar" aria-hidden="true" /><Save v-else />{{ menyimpan ? 'Menyimpan...' : 'Simpan pengaturan' }}</button>
       </div>
     </section>
 
@@ -367,6 +441,8 @@ const AKSES_LABEL: Record<string, string> = { baca: 'Baca', tulis: 'Tulis', hapu
 .mcp-catatan { margin: 0 0 12px; font-size: 13px; }
 .mcp-dibatasi { color: var(--th-warn-text, #b45309); }
 .mcp-tambah { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.mcp-belum-simpan { position: sticky; bottom: 12px; z-index: 5; padding: 10px 12px; background: var(--th-tint-warn, #fffbeb); border: 1px solid var(--warning, #d97706); border-radius: 8px; }
+.mcp-penanda { margin-right: auto; color: var(--th-warn-text, #92400e); font-weight: 600; align-self: center; }
 .mcp-tambah select { min-width: 260px; flex: 1; max-width: 480px; }
 .mcp-detail { margin-top: 12px; }
 .mcp-detail summary { cursor: pointer; font-weight: 600; }

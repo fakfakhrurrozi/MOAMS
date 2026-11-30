@@ -27,6 +27,9 @@ export default defineNuxtPlugin(() => {
 
   // Chart.js dimuat malas: hanya halaman bergrafik yang benar-benar memakainya.
   import('chart.js').then(({ Chart }) => {
+    // Grafik memakai huruf yang sama dengan aplikasi (bawaan Chart.js: Helvetica).
+    Chart.defaults.font.family = '"Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif'
+    Chart.defaults.font.size = 12
     const sesuaikan = (chart: any) => {
       const o = chart.options || {}
       for (const skala of Object.values<any>(o.scales || {})) {

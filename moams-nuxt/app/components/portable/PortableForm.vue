@@ -174,7 +174,7 @@ async function simpan() {
 <style scoped>
 .pf-panel { width: 100%; margin-bottom: 16px; }
 .pf-panel h2 { margin: 0; font-size: 18px; }
-.pf-sub { margin: 16px 0 8px; font-size: 15px; }
+.pf-sub { margin: 16px 0 8px; font-size: 16px; }
 .pf-sub-baris { margin-top: 8px; }
 .pf-sub-baris .pf-sub { margin: 0; }
 .pf-sensor { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-bottom: 8px; }
@@ -186,7 +186,7 @@ async function simpan() {
 .pf-foto-tambah { position: relative; display: grid; width: 120px; height: 120px; place-content: center; justify-items: center; gap: 2px; padding: 6px; color: var(--primary); text-align: center; border: 2px dashed var(--th-tint-info-line, #b6d7f5); border-radius: 8px; cursor: pointer; }
 .pf-foto-tambah svg { width: 24px; height: 24px; }
 .pf-foto-tambah span { font-size: 13px; font-weight: 700; }
-.pf-foto-tambah small { color: var(--muted); font-size: 10.5px; line-height: 1.2; }
+.pf-foto-tambah small { color: var(--muted); font-size: 11px; line-height: 1.2; }
 .pf-foto-tambah input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 900px) {
   .pf-sensor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 10px; border: 1px solid var(--line); border-radius: 8px; }

@@ -267,7 +267,6 @@ const formSections = [
   <div v-if="data?.asset">
     <section class="asset-profile">
       <div>
-        <span class="eyebrow">Profil Aset</span>
         <h1>{{ data.asset.name }}</h1>
         <div class="profile-meta">
           <span class="status-pill" :class="data.asset.status">{{ data.asset.statusLabel }}</span>

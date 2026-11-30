@@ -262,12 +262,12 @@ const jamDilaporkan = computed(() => Math.max(0, ...stations.value.map(s => s.ho
 <style scoped>
 .performance-panel { display: grid; gap: 16px; }
 .performance-panel > .perf-grid { margin-bottom: 0; }
-.kpi-small { font-size: 15px !important; }
+.kpi-small { font-size: 16px !important; }
 @media (min-width: 1081px) { .aws-kpi { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .aws-note { display: flex; align-items: center; gap: 6px; margin: -4px 0 0; font-size: 13px; color: var(--th-warn-text, #92400e); }
 .aws-note svg { width: 15px; height: 15px; flex: none; }
 .aws-date { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.aws-range { margin: -4px 0 10px; font-size: 12.5px; }
+.aws-range { margin: -4px 0 10px; font-size: 13px; }
 /* Tabel global memakai lebar minimum 900px; di kolom sempit ini empat kolom
    harus muat tanpa menggulir ke samping agar kolom Status tidak tersembunyi. */
 .aws-table { min-width: 0; }
@@ -281,10 +281,10 @@ const jamDilaporkan = computed(() => Math.max(0, ...stations.value.map(s => s.ho
 .aws-qc-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); }
 .aws-qc-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .aws-qc-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-.aws-caption { margin: 8px 0 0; font-size: 12.5px; }
-.aws-method summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+.aws-caption { margin: 8px 0 0; font-size: 13px; }
+.aws-method summary { cursor: pointer; font-weight: 700; font-size: 16px; }
 .aws-method[open] summary { margin-bottom: 12px; }
 .aws-method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 20px; }
 .aws-method h4 { margin: 0 0 4px; font-size: 14px; }
-.aws-method p { margin: 0; line-height: 1.55; color: var(--th-text-2, #334155); font-size: 13.5px; }
+.aws-method p { margin: 0; line-height: 1.55; color: var(--th-text-2, #334155); font-size: 14px; }
 </style>

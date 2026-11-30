@@ -199,13 +199,13 @@ const terlambat = (u: any) => !u.endDate && u.plannedEndDate && u.plannedEndDate
 .pt-foto-kosong { display: grid; height: 100%; place-content: center; justify-items: center; gap: 4px; color: var(--th-muted, #94a3b8); }
 .pt-foto-kosong svg { width: 34px; height: 34px; }
 .pt-status { position: absolute; top: 10px; left: 10px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18); }
-.pt-jumlah-foto { position: absolute; right: 10px; bottom: 8px; padding: 2px 8px; color: #fff; font-size: 11.5px; font-weight: 700; background: rgba(15, 23, 42, 0.6); border-radius: 999px; }
+.pt-jumlah-foto { position: absolute; right: 10px; bottom: 8px; padding: 2px 8px; color: #fff; font-size: 12px; font-weight: 700; background: rgba(15, 23, 42, 0.6); border-radius: 999px; }
 .pt-card header { display: grid; gap: 3px; min-width: 0; }
 .pt-card header a { color: var(--text); }
-.pt-card header small { color: var(--muted); font-size: 12.5px; }
+.pt-card header small { color: var(--muted); font-size: 13px; }
 .pt-card dl { display: grid; gap: 7px; }
-.pt-card dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; font-size: 13.5px; }
-.pt-card dt { color: var(--muted); font-weight: 700; font-size: 12.5px; }
+.pt-card dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; font-size: 14px; }
+.pt-card dt { color: var(--muted); font-weight: 700; font-size: 13px; }
 .pt-card dd { display: grid; gap: 2px; margin: 0; justify-items: start; }
 .pt-card dd small { color: var(--muted); font-size: 12px; }
 .pt-terlambat { color: var(--danger) !important; font-weight: 700; }

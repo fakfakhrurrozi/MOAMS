@@ -67,7 +67,7 @@ const SISTEM: Record<string, (args: any) => string> = {
 const toolMonitoring: ToolDefinition = {
   name: 'moams_monitoring',
   title: 'Data monitoring',
-  description: 'Data monitoring aloptama (hanya baca). sistem: ringkasan (status semua stasiun dari API monitoring), vaws (performa 24 jam per kapal), vaws_posisi (posisi terakhir kapal), maws (stasiun MAWS hari ini/tanggal), aws_maritim, xband, hf_radar (ketersediaan berkas Array & Monopoles, bawaan kemarin), terdekat (aloptama terdekat dari lintang/bujur, opsional waktu ISO, jendela_jam ≤12, jumlah ≤25). tanggal = YYYY-MM-DD (maks ±30 hari ke belakang). q menyaring stasiun berdasarkan nama/kode. Deret per jam diringkas kecuali rinci=true.',
+  description: 'Data monitoring aloptama (hanya baca). sistem: ringkasan (status semua stasiun dari API monitoring), vaws (performa 24 jam per kapal), vaws_posisi (posisi terakhir kapal), maws (stasiun MAWS hari ini/tanggal), aws_maritim, xband (performa X-Band dari API monitoring), hf_radar (ketersediaan berkas Array & Monopoles versi lama, bawaan kemarin; status lengkap HF & X-Band per lokasi ada di moams_radar), terdekat (aloptama terdekat dari lintang/bujur, opsional waktu ISO, jendela_jam ≤12, jumlah ≤25). tanggal = YYYY-MM-DD (maks ±30 hari ke belakang). q menyaring stasiun berdasarkan nama/kode. Deret per jam diringkas kecuali rinci=true.',
   inputSchema: {
     type: 'object',
     properties: {

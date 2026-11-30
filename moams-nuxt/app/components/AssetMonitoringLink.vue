@@ -247,7 +247,7 @@ const perluSaran = computed(() => keadaan.value === 'belum' || keadaan.value ===
 .link-belum { border-left-color: #94a3b8; background: var(--th-surface-2, #f8fafc); }
 .link-card-head { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; }
 .link-card-head > div { display: grid; gap: 2px; }
-.link-card-head strong { font-size: 15px; }
+.link-card-head strong { font-size: 16px; }
 .link-card-head span:not(.status-pill) { color: var(--muted); font-size: 13px; }
 .link-icon { width: 22px; height: 22px; margin-top: 1px; }
 .link-manual .link-icon, .link-otomatis .link-icon { color: var(--ok); }
@@ -270,11 +270,11 @@ const perluSaran = computed(() => keadaan.value === 'belum' || keadaan.value ===
 .link-search-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .link-filter { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
 .link-filter input { width: auto; }
-.link-hint { margin: 0; font-size: 12.5px; }
+.link-hint { margin: 0; font-size: 13px; }
 .link-search-list { max-height: 320px; overflow-y: auto; }
 .link-search-list li.bebas { border-color: var(--th-tint-warn-line, #fcd34d); background: var(--th-surface-2, #fffdf5); }
 .link-search-list li .button { padding: 6px 12px; font-size: 13px; }
-.link-refresh, .link-save-note { margin: 0; font-size: 12.5px; }
+.link-refresh, .link-save-note { margin: 0; font-size: 13px; }
 @media (max-width: 640px) {
   .link-card-head { grid-template-columns: auto 1fr; }
   .link-card-head .status-pill { grid-column: 2; justify-self: start; }

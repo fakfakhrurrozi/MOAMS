@@ -389,7 +389,7 @@ const tanggal = (iso?: string | null) => iso ? new Intl.DateTimeFormat('id-ID', 
 .sc-kpi strong.bad { color: var(--danger); }
 .sc-panel { width: 100%; margin-bottom: 16px; }
 .sc-panel h2 { margin: 0; font-size: 18px; }
-.sc-subjudul { margin: 6px 0 0; font-size: 15px; }
+.sc-subjudul { margin: 6px 0 0; font-size: 16px; }
 .sc-kategori-aset { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
 .sc-kategori-aset legend { padding: 0 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
 .sc-kategori-aset .choice-item { display: inline-flex; gap: 6px; align-items: center; }

@@ -186,7 +186,7 @@ function formatBytes(value?: number) {
         <ul v-if="document.attachments?.length" class="tile-files">
           <li v-for="berkas in document.attachments" :key="berkas.id">
             <a :href="berkas.url" target="_blank" rel="noreferrer noopener">
-              <Paperclip />{{ berkas.originalFileName || 'Berkas' }}
+              <Paperclip /><span class="tile-file-nama" :title="berkas.originalFileName || 'Berkas'">{{ berkas.originalFileName || 'Berkas' }}</span>
             </a>
             <small>{{ formatBytes(berkas.fileSize) }}</small>
           </li>
@@ -217,8 +217,10 @@ function formatBytes(value?: number) {
 .gallery-note svg { width: 15px; height: 15px; flex: none; }
 .tile-desc { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
 .tile-files { margin: 6px 0 0; padding: 0; list-style: none; }
-.tile-files li { display: flex; gap: 6px; align-items: center; justify-content: space-between; font-size: 11px; }
-.tile-files a { display: inline-flex; overflow: hidden; gap: 4px; align-items: center; text-overflow: ellipsis; white-space: nowrap; }
+.tile-files li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 12px; }
+.tile-files a { display: flex; min-width: 0; gap: 4px; align-items: center; }
+.tile-file-nama { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile-files small { color: var(--muted); white-space: nowrap; }
 .tile-files svg, .tile-link svg { width: 13px; height: 13px; flex: none; }
 .tile-link {
   display: inline-flex; overflow: hidden; margin-top: 6px; gap: 4px; align-items: center;

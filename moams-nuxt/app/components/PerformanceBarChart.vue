@@ -82,7 +82,7 @@ const chartOptions = computed(() => ({
 </template>
 
 <style scoped>
-.bar-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 12.5px; color: var(--th-text-2, #334155); }
+.bar-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 13px; color: var(--th-text-2, #334155); }
 .bar-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .bar-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 </style>

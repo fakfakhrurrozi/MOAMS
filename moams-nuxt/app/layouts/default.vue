@@ -144,7 +144,6 @@ const performanceLinks = [
   { to: '/performance/vaws', label: 'Monitoring VAWS' },
   { to: '/performance/maws', label: 'Monitoring MAWS' },
   { to: '/performance/aws-maritim', label: 'Monitoring AWS Maritim' },
-  { to: '/performance/xband', label: 'Monitoring X-Band' },
   { to: '/performance/radar', label: 'Monitoring Radar (HF & X-Band)' }
 ]
 

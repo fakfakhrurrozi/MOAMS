@@ -407,7 +407,7 @@ export const toolsInti: ToolDefinition[] = [
   {
     name: 'moams_nonaktifkan_aset',
     title: 'Nonaktifkan aset',
-    description: 'Pengganti hapus aset (MOAMS tidak punya hapus permanen): ubah status aset menjadi INACTIVE atau DECOMMISSIONED. Riwayat tetap tersimpan. konfirmasi harus sama dengan kode aset. Minta persetujuan pengguna dulu.',
+    description: 'Nonaktifkan aset tanpa menghapus: ubah status aset menjadi INACTIVE atau DECOMMISSIONED. Riwayat tetap tersimpan (hapus permanen: moams_hapus, khusus Superadmin). konfirmasi harus sama dengan kode aset. Minta persetujuan pengguna dulu.',
     inputSchema: {
       type: 'object',
       properties: {

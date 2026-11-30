@@ -524,12 +524,12 @@ onBeforeUnmount(() => clearInterval(refreshTimer))
 .hour-grid thead th { position: sticky; z-index: 2; top: 0; background: var(--th-surface-2, #f8fafc); }
 .hour-grid .sticky-col { position: sticky; z-index: 1; left: 0; min-width: 190px; padding: 3px 10px; text-align: left; white-space: nowrap; background: var(--th-surface, #fff); }
 .hour-grid thead .sticky-col { z-index: 3; background: var(--th-surface-2, #f8fafc); }
-.hour-cell { display: grid; width: 24px; height: 22px; margin: 0 auto; place-items: center; font-size: 10px; font-weight: 800; border-radius: 4px; }
+.hour-cell { display: grid; width: 24px; height: 22px; margin: 0 auto; place-items: center; font-size: 11px; font-weight: 700; border-radius: 4px; }
 .cell-data { color: var(--th-ok-text, #14532d); background: var(--th-tint-ok, #bbf7d0); }
 .cell-alert { background: var(--th-tint-danger, #fecaca); }
 .cell-running { background: var(--th-tint-warn, #fef3c7); outline: 2px dashed #f59e0b; outline-offset: -2px; }
 .cell-future { background: var(--th-surface-3, #f1f5f9); }
-.day-perf { min-width: 70px; font-weight: 800; white-space: nowrap; }
+.day-perf { min-width: 70px; font-weight: 700; white-space: nowrap; }
 .day-perf small { display: block; color: var(--muted); font-weight: 600; }
 .incident-banner { display: grid; margin-bottom: 12px; padding: 10px 12px; gap: 3px; font-size: 13px; background: var(--th-tint-warn, #fff7ed); border: 1px solid var(--th-tint-warn-line, #fed7aa); border-radius: 8px; }
 .trajectory-controls { display: grid; gap: 10px; align-items: end; grid-template-columns: minmax(220px, 1.6fr) 1fr 1fr auto; }

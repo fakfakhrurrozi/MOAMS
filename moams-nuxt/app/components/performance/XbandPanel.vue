@@ -338,7 +338,7 @@ function warnaSlot(hour: any) {
 
 <style scoped>
 .performance-panel { display: grid; gap: 16px; }
-.kpi-small { font-size: 15px !important; }
+.kpi-small { font-size: 16px !important; }
 /* Enam KPI dalam satu baris di layar lebar; mengikuti aturan bawaan di layar sempit. */
 @media (min-width: 1081px) { .xband-kpi { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
@@ -346,7 +346,7 @@ function warnaSlot(hour: any) {
 .xband-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
 .xband-range { display: grid; gap: 3px; }
 .xband-range strong { font-size: 16px; }
-.xband-coverage { display: flex; align-items: center; gap: 6px; color: var(--th-warn-text, #92400e); font-size: 12.5px; }
+.xband-coverage { display: flex; align-items: center; gap: 6px; color: var(--th-warn-text, #92400e); font-size: 13px; }
 .xband-coverage svg { width: 14px; height: 14px; flex: none; }
 .xband-toolbar-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
 .xband-toolbar-controls label { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -360,21 +360,21 @@ function warnaSlot(hour: any) {
 .xband-card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .xband-card h3 { margin: 0; display: flex; align-items: center; gap: 7px; font-size: 18px; }
 .xband-card h3 svg { width: 19px; height: 19px; color: var(--primary); }
-.xband-asset { display: inline-block; margin-top: 3px; font-size: 12.5px; font-weight: 600; }
+.xband-asset { display: inline-block; margin-top: 3px; font-size: 13px; font-weight: 600; }
 .xband-status { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .xband-status svg { width: 14px; height: 14px; }
 .status-pill.xband-no-report { background: var(--th-surface-3, #e2e8f0); color: var(--th-text-2, #475569); }
-.xband-sla-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; margin-top: -6px; font-size: 12.5px; }
+.xband-sla-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; margin-top: -6px; font-size: 13px; }
 .xband-sla { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 .xband-sla svg { width: 14px; height: 14px; }
 .xband-sla.lulus { background: var(--th-tint-ok, #dcfce7); color: var(--th-ok-text, #166534); }
 .xband-sla.gagal { background: var(--th-tint-danger, #fee2e2); color: var(--th-danger-text, #991b1b); }
 .xband-facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .xband-facts > div { background: var(--th-surface-2, #f8fafc); border: 1px solid var(--th-line, #eef2f7); border-radius: 8px; padding: 8px 10px; display: grid; gap: 2px; }
-.xband-facts dt { color: var(--muted); font-size: 11.5px; }
+.xband-facts dt { color: var(--muted); font-size: 12px; }
 .xband-facts dd { margin: 0; font-weight: 700; font-size: 14px; }
 .xband-card footer { display: grid; gap: 1px; padding-top: 10px; border-top: 1px solid var(--line); }
-.xband-card footer span { color: var(--muted); font-size: 11.5px; }
+.xband-card footer span { color: var(--muted); font-size: 12px; }
 .xband-card footer strong { font-size: 14px; }
 .xband-card footer small { color: var(--muted); font-size: 12px; }
 
@@ -383,7 +383,7 @@ function warnaSlot(hour: any) {
 .xband-top { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 .xband-bottom { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 @media (max-width: 1080px) { .xband-top, .xband-bottom { grid-template-columns: minmax(0, 1fr); } }
-.xband-caption { margin: 8px 0 0; font-size: 12.5px; }
+.xband-caption { margin: 8px 0 0; font-size: 13px; }
 .xband-period button { padding: 4px 10px; }
 
 /* Grid slot */
@@ -412,7 +412,7 @@ function warnaSlot(hour: any) {
 
 /* Penjelasan metode */
 .xband-method { padding-block: 12px; }
-.xband-method summary { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; user-select: none; }
+.xband-method summary { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; user-select: none; }
 .xband-method summary::-webkit-details-marker { display: none; }
 .xband-method-ikon { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--th-tint-info, #e0efff); color: #005bac; flex: none; transition: background .15s, color .15s; }
 .xband-method-ikon svg { width: 18px; height: 18px; }
@@ -422,5 +422,5 @@ function warnaSlot(hour: any) {
 .xband-method[open] summary { margin-bottom: 12px; }
 .xband-method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 20px; }
 .xband-method h4 { margin: 0 0 4px; font-size: 14px; }
-.xband-method p { margin: 0; line-height: 1.55; color: var(--th-text-2, #334155); font-size: 13.5px; }
+.xband-method p { margin: 0; line-height: 1.55; color: var(--th-text-2, #334155); font-size: 14px; }
 </style>

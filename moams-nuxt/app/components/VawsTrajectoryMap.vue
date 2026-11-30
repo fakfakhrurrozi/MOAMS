@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
 .traj-tooltip span { color: var(--th-text-2, #475569); }
 .traj-label { display: grid; place-items: center; }
 .traj-label span {
-  padding: 2px 8px; color: #fff; font-size: 11px; font-weight: 800;
+  padding: 2px 8px; color: #fff; font-size: 11px; font-weight: 700;
   border: 2px solid var(--th-surface, #fff); border-radius: 999px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.3);
 }
 .traj-start span { background: #16a34a; }

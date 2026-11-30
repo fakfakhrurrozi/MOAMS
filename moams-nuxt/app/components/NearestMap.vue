@@ -204,7 +204,7 @@ onBeforeUnmount(() => {
 .nearest-marker { display: grid; place-items: center; }
 .nearest-marker span {
   display: grid; width: 100%; height: 100%; place-items: center;
-  color: #fff; font-size: 11px; font-weight: 800;
+  color: #fff; font-size: 11px; font-weight: 700;
   border: 2px solid var(--th-surface, #fff); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35);
 }
 .nearest-fixed span { background: #0b3566; border-radius: 999px; }

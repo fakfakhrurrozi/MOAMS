@@ -134,19 +134,19 @@ const waktu = computed(() => data.value?.generatedAt ? new Intl.DateTimeFormat('
 .va-kpi { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
 .va-tile { display: grid; gap: 3px; align-content: start; color: inherit; text-decoration: none; position: relative; }
 .va-tile > svg { position: absolute; top: 14px; right: 14px; width: 18px; height: 18px; color: var(--th-muted, #94a3b8); }
-.va-tile span { color: var(--muted); font-size: 12.5px; font-weight: 700; padding-right: 22px; }
-.va-tile strong { font-size: 26px; line-height: 1.2; }
+.va-tile span { color: var(--muted); font-size: 13px; font-weight: 700; padding-right: 22px; }
+.va-tile strong { font-size: 28px; line-height: 1.2; }
 .va-tile small { color: var(--muted); font-size: 12px; }
 a.va-tile:hover { border-color: var(--primary); }
 .va-tile.waspada strong { color: var(--danger); }
 .va-bagian { margin: 24px 0 10px; font-size: 18px; }
 .va-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .va-lebar { grid-column: 1 / -1; }
-.va-daftar h3 { display: flex; gap: 7px; align-items: center; margin: 0 0 8px; font-size: 15px; }
+.va-daftar h3 { display: flex; gap: 7px; align-items: center; margin: 0 0 8px; font-size: 16px; }
 .va-daftar h3 svg { width: 17px; height: 17px; color: var(--primary); }
 .va-daftar h3 small { color: var(--muted); font-weight: 500; }
 .va-daftar ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.va-daftar li { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--th-line, #eef2f7); font-size: 13.5px; }
+.va-daftar li { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--th-line, #eef2f7); font-size: 14px; }
 .va-daftar li small { color: var(--muted); }
 .va-semua { display: inline-block; margin-top: 8px; color: var(--primary); font-weight: 700; font-size: 13px; }
 @media (max-width: 1280px) { .va-kpi { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

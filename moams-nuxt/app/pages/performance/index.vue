@@ -7,11 +7,11 @@ const tujuan: Record<string, string> = {
   vaws: '/performance/vaws',
   maws: '/performance/maws',
   'aws-maritim': '/performance/aws-maritim',
-  xband: '/performance/xband'
+  xband: '/performance/radar'
 }
 const { tab, ...sisa } = route.query
 await navigateTo(
-  { path: tujuan[String(tab || '')] || '/performance/terdekat', query: sisa },
+  { path: tujuan[String(tab || '')] || '/performance/terdekat', query: tab === 'xband' ? { ...sisa, tab: 'xband' } : sisa },
   { replace: true }
 )
 </script>

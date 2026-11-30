@@ -955,12 +955,12 @@ async function submit() {
 </template>
 
 <style scoped>
-.mnt-salin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; padding: 10px 12px; border: 1px solid var(--th-line, #cfe3fb); border-radius: 8px; background: var(--th-tint-info, #f2f8ff); font-size: 13.5px; }
+.mnt-salin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; padding: 10px 12px; border: 1px solid var(--th-line, #cfe3fb); border-radius: 8px; background: var(--th-tint-info, #f2f8ff); font-size: 14px; }
 .mnt-salin > svg { width: 18px; height: 18px; color: var(--primary); flex: none; }
 .mnt-salin > span { flex: 1 1 320px; }
 .mnt-deskripsi { display: grid; gap: 6px; }
 .mnt-label-baris { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.mnt-label-baris label { font-size: 13px; font-weight: 800; color: var(--muted); }
+.mnt-label-baris label { font-size: 13px; font-weight: 700; color: var(--muted); }
 .mnt-label-baris .link-button { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
 .mnt-label-baris .link-button svg { width: 15px; height: 15px; }
 .mnt-kepala { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
@@ -968,8 +968,8 @@ async function submit() {
 .mnt-aksi { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; }
 .mnt-umum { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 18px; margin-top: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--th-surface-2, #fbfdff); }
 .mnt-umum section { display: grid; gap: 4px; align-content: start; }
-.mnt-umum h4 { margin: 0 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
-.mnt-cek { display: flex; align-items: flex-start; gap: 8px; padding: 3px 0; font-size: 13.5px; line-height: 1.35; cursor: pointer; }
+.mnt-umum h4 { margin: 0 0 2px; font-size: 12px; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.mnt-cek { display: flex; align-items: flex-start; gap: 8px; padding: 3px 0; font-size: 14px; line-height: 1.35; cursor: pointer; }
 .mnt-cek input { margin-top: 2px; flex: none; }
 .mnt-sensor-wrap { margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; }
 .mnt-sensor-table { min-width: 720px; }
@@ -980,7 +980,7 @@ async function submit() {
 .mnt-kolom-cek input { width: 17px; height: 17px; }
 .mnt-kolom-aksi { width: 96px; text-align: right !important; white-space: nowrap; }
 .mnt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.mnt-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--th-surface, #fff); font-size: 12.5px; line-height: 1.3; cursor: pointer; }
+.mnt-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--th-surface, #fff); font-size: 13px; line-height: 1.3; cursor: pointer; }
 .mnt-chip input { margin: 0; }
 .mnt-chip.on { border-color: var(--th-tint-info-line, #93c5fd); background: var(--th-tint-info, #e0efff); color: var(--th-info-text, #0b4a8b); }
 /* Gaya global label (grid) dan input (lebar penuh, tinggi 42px) tidak berlaku untuk centang ringkas. */
@@ -989,7 +989,7 @@ async function submit() {
   width: 16px; height: 16px; min-height: 0; padding: 0; margin: 2px 0 0; flex: 0 0 16px; border: 0; box-shadow: none; accent-color: var(--primary);
 }
 .mnt-chip input[type="checkbox"] { margin-top: 0; }
-.button.compact { display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 4px 10px; font-size: 12.5px; }
+.button.compact { display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 4px 10px; font-size: 13px; }
 .button.compact svg { width: 14px; height: 14px; }
 .spare-usage-row { display: grid; grid-template-columns: minmax(0, 2fr) 90px minmax(0, 1.4fr) auto; gap: 10px; align-items: end; margin-top: 10px; }
 @media (max-width: 720px) { .spare-usage-row { grid-template-columns: minmax(0, 1fr) 90px; } .spare-usage-row > label:first-child { grid-column: 1 / -1; } }

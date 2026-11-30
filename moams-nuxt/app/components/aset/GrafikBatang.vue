@@ -135,8 +135,8 @@ const totalPerLabel = computed(() => props.labels.map((_, i) => props.series.red
 <style scoped>
 .grafik-kartu { display: grid; gap: 10px; align-content: start; }
 .grafik-kartu header { display: flex; gap: 10px; justify-content: space-between; align-items: flex-start; }
-.grafik-kartu h3 { margin: 0; font-size: 15px; }
-.grafik-kartu header p { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; }
+.grafik-kartu h3 { margin: 0; font-size: 16px; }
+.grafik-kartu header p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
 .grafik-tombol { width: 34px; height: 34px; min-height: 34px; flex: 0 0 auto; }
 .grafik-tombol svg { width: 16px; height: 16px; }
 .grafik-kanvas { position: relative; min-width: 0; }

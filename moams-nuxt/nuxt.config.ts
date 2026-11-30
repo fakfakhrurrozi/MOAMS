@@ -2,7 +2,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-07-23',
   srcDir: 'app',
   devtools: { enabled: false },
-  css: ['leaflet/dist/leaflet.css', '~/assets/css/main.css'],
+  css: ['@fontsource-variable/plus-jakarta-sans/wght.css', 'leaflet/dist/leaflet.css', '~/assets/css/main.css'],
   runtimeConfig: {
     sessionSecret: process.env.NUXT_SESSION_SECRET || 'moams-local-session-secret',
     documentUploadDir: process.env.NUXT_DOCUMENT_UPLOAD_DIR || './server/data/uploads',

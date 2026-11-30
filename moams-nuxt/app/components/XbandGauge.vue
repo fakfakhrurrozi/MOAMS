@@ -81,8 +81,8 @@ const teksNilai = computed(() => {
 .tingkat-kritis .isian { stroke: #dc2626; }
 .tingkat-kosong .lintasan { stroke: var(--th-line, #e2e8f0); }
 .target { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; }
-.target-label { font-size: 10px; font-weight: 700; fill: var(--muted); }
-.angka { font-size: 34px; font-weight: 700; fill: var(--text); }
+.target-label { font-size: 11px; font-weight: 700; fill: var(--muted); }
+.angka { font-size: 32px; font-weight: 700; fill: var(--text); }
 .persen { font-size: 18px; font-weight: 600; fill: var(--muted); }
-.keterangan { font-size: 11px; fill: var(--muted); letter-spacing: 0.04em; }
+.keterangan { font-size: 11px; fill: var(--muted); letter-spacing: 0; }
 </style>

@@ -483,7 +483,7 @@ const LABEL_AUDIT: Record<string, string> = {
 .insiden-catatan { margin: 0 0 16px; white-space: pre-line; }
 .insiden-h2 { display: inline-flex; gap: 8px; align-items: center; }
 .insiden-h2 svg, .insiden-h3 svg { width: 18px; height: 18px; color: var(--primary); }
-.insiden-h3 { display: flex; gap: 8px; align-items: center; margin: 22px 0 10px; font-size: 15px; }
+.insiden-h3 { display: flex; gap: 8px; align-items: center; margin: 22px 0 10px; font-size: 16px; }
 .insiden-h3 small { font-weight: 500; }
 .insiden-kosong { margin: 12px 0; padding: 12px 14px; border: 1px dashed var(--th-line, #cbd5e1); border-radius: 8px; background: var(--th-surface-2, #f8fafc); color: var(--th-text-2, #334155); font-size: 14px; line-height: 1.5; }
 .insiden-run-pick { display: flex; gap: 6px; align-items: center; }

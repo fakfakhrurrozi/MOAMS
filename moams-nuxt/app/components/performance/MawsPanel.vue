@@ -189,5 +189,5 @@ function formatDateTime(value?: string | null) {
 <style scoped>
 .performance-panel { display: grid; gap: 16px; }
 .performance-panel > .perf-grid { margin-bottom: 0; }
-.kpi-small { font-size: 15px !important; }
+.kpi-small { font-size: 16px !important; }
 </style>

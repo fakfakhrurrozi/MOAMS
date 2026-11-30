@@ -297,7 +297,7 @@ defineExpose({ isDirty })
 .insiden-readout svg { width: 15px; height: 15px; flex: 0 0 auto; }
 .insiden-choices { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
 .insiden-choices fieldset { display: grid; gap: 6px; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
-.insiden-choices legend { padding: 0 6px; font-size: 13px; font-weight: 800; }
+.insiden-choices legend { padding: 0 6px; font-size: 13px; font-weight: 700; }
 .insiden-check { display: flex !important; gap: 10px; align-items: flex-start; padding: 6px 4px; border-radius: 6px; cursor: pointer; }
 .insiden-check:hover { background: var(--th-surface-2, #f8fafc); }
 .insiden-check input { width: 16px; height: 16px; margin-top: 2px; flex: 0 0 auto; }

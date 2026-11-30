@@ -504,7 +504,7 @@ defineExpose({ berubah })
 .narasi-isian label, .narasi-bagian { display: grid; gap: 6px; }
 .narasi-isian span { font-size: 12px; font-weight: 700; }
 .narasi-kepala { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
-.narasi-badge { padding: 2px 8px; color: var(--th-warn-text, #92400e); font-size: 11px; font-weight: 800; background: var(--th-tint-warn, #fef3c7); border-radius: 999px; }
+.narasi-badge { padding: 2px 8px; color: var(--th-warn-text, #92400e); font-size: 11px; font-weight: 700; background: var(--th-tint-warn, #fef3c7); border-radius: 999px; }
 .narasi-bagian textarea { width: 100%; font-size: 13px; line-height: 1.5; resize: vertical; }
 .narasi-aksi { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .narasi-belum { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; }
@@ -518,16 +518,16 @@ defineExpose({ berubah })
 .narasi-pilihan-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .narasi-pilihan-grid.satelit { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
 .narasi-pilihan fieldset { display: grid; gap: 4px; align-content: start; margin: 0; padding: 8px 10px; background: var(--th-surface, #fff); border: 1px solid var(--line); border-radius: 8px; }
-.narasi-pilihan legend { padding: 0 4px; font-size: 12px; font-weight: 800; }
+.narasi-pilihan legend { padding: 0 4px; font-size: 12px; font-weight: 700; }
 .narasi-cek { display: flex; gap: 8px; align-items: center; font-size: 13px; cursor: pointer; }
 .narasi-cek input { width: 15px; height: 15px; min-height: 0; margin: 0; flex: 0 0 auto; }
 .narasi-cek small { color: var(--muted); }
 .narasi-dok { display: grid; gap: 18px; max-width: 900px; padding: 22px 26px; background: var(--th-surface, #fff); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 1px 3px rgb(15 23 42 / 6%); }
-.narasi-dok-judul { margin: 0; font-size: 15px; text-align: center; }
-.narasi-h1 { margin: 6px 0 0; color: var(--th-info-text, #0b4f8a); font-size: 15px; }
+.narasi-dok-judul { margin: 0; font-size: 16px; text-align: center; }
+.narasi-h1 { margin: 6px 0 0; color: var(--th-info-text, #0b4f8a); font-size: 16px; }
 .narasi-h2 { margin: 0; font-size: 14px; }
 .narasi-h1 small { font-size: 12px; font-weight: 500; }
-.narasi-tetap { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13.5px; line-height: 1.5; }
+.narasi-tetap { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; line-height: 1.5; }
 .narasi-fig { display: grid; gap: 6px; justify-items: center; margin: 0; }
 .narasi-fig img { width: 100%; max-width: 680px; height: auto; border: 1px solid var(--th-line, #e8edf4); }
 .narasi-fig figcaption { font-size: 12px; color: var(--th-text-2, #334155); text-align: center; }

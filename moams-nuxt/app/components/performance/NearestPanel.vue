@@ -381,9 +381,9 @@ function weatherText(item: any) {
 .backdate-note { margin: 0; padding: 8px 10px; border-left: 3px solid #f59e0b; border-radius: 4px; background: var(--th-tint-warn, #fffbeb); color: var(--th-warn-text, #92400e); }
 .coordinate-warning svg { width: 15px; height: 15px; margin-top: 2px; flex: 0 0 auto; }
 .nearest-note { margin: 0 0 12px; font-size: 13px; line-height: 1.5; }
-.rank-badge { display: inline-grid; width: 28px; height: 28px; place-items: center; color: #fff; font-size: 12px; font-weight: 800; background: var(--primary); border-radius: 999px; }
+.rank-badge { display: inline-grid; width: 28px; height: 28px; place-items: center; color: #fff; font-size: 12px; font-weight: 700; background: var(--primary); border-radius: 999px; }
 .rank-badge.vaws { background: #16a34a; border-radius: 7px; }
-.distance-cell { font-weight: 800; white-space: nowrap; }
+.distance-cell { font-weight: 700; white-space: nowrap; }
 .nowrap-cell { white-space: nowrap; }
 .nowrap-cell small, .cell-sub { display: block; color: var(--muted); font-size: 12px; }
 .compact-button { min-height: 32px; padding: 5px 10px; font-size: 12px; white-space: nowrap; }

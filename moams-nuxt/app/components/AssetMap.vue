@@ -170,7 +170,10 @@ onMounted(async () => {
   L = leafletModule.default
   map = L.map(mapElement.value, {
     zoomControl: false,
-    scrollWheelZoom: true
+    scrollWheelZoom: true,
+    // Zoom bertahap seperempat level supaya tampilan awal pas mengisi ruang di antara panel.
+    zoomSnap: 0.25,
+    zoomDelta: 0.5
   }).setView([-2.5, 118], 5)
   L.control.zoom({ position: 'bottomleft' }).addTo(map)
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
