@@ -1,0 +1,10 @@
+# Akhir baris LF untuk semua berkas teks (skrip deploy dijalankan di server
+# Linux; CRLF membuat skrip .sh dan unit systemd gagal). Hanya .bat yang CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.pdf binary
+*.xlsx binary

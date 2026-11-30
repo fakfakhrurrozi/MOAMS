@@ -1,0 +1,30 @@
+services:
+  layanan-satelit:
+    build: .
+    image: moams-layanan-satelit:latest
+    container_name: moams-layanan-satelit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8096:8096"
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 2g
+    cpus: 1.5
+    # Kredensial Copernicus Marine & CDS: berkas .env di folder ini (chmod 600,
+    # tidak ikut git, tidak di Shared Drive). Lihat .env.example.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SATELIT_DATA_DIR: /data
+    volumes:
+      - ${SATELIT_FOLDER_BERSAMA:-/home/bmkg_obs/apps/shared/satelit}:/data
+
+# Subnet tetap di luar 172.19.0.0/16: rentang bawaan Docker itu menutupi rute
+# VM ke server observasi (172.19.1.136 dan 172.19.3.246).
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.13.0/24

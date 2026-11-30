@@ -1,0 +1,26 @@
+[Unit]
+Description=MOAMS Nuxt Application
+# postgresql.service hanya unit payung yang langsung "selesai"; yang ditunggu adalah
+# cluster-nya. Tanpa ini MOAMS bisa menyala sebelum database siap (kejadian 13 Nov 2026).
+After=network.target postgresql.service postgresql@16-main.service
+Requires=postgresql.service
+Wants=postgresql@16-main.service
+
+[Service]
+Type=simple
+User=bmkg_obs
+Group=bmkg_obs
+WorkingDirectory=/home/bmkg_obs/apps/moams
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+Environment=TZ=Asia/Jakarta
+EnvironmentFile=/home/bmkg_obs/apps/.env.moams
+ExecStart=/usr/bin/node /home/bmkg_obs/apps/moams/.output/server/index.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

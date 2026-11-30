@@ -1,0 +1,29 @@
+services:
+  layanan-analisis:
+    build: .
+    image: moams-layanan-analisis:latest
+    container_name: moams-layanan-analisis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8095:8095"
+    read_only: true
+    environment:
+      HOME: /tmp
+    tmpfs:
+      - /tmp
+    mem_limit: 2g
+    # Kredensial Copernicus Marine: berkas .env di folder ini (tidak ikut git).
+    # Kredensial SFTP HF Radar: berkas hfradar.env (tidak ikut git, chmod 600).
+    env_file:
+      - path: .env
+        required: false
+      - path: hfradar.env
+        required: false
+
+# Subnet tetap di luar 172.19.0.0/16: rentang bawaan Docker itu menutupi rute
+# VM ke server observasi (172.19.1.136 dan 172.19.3.246).
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.11.0/24

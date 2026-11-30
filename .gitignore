@@ -1,0 +1,46 @@
+# Repositori ini hanya berisi yang dibutuhkan untuk deployment MOAMS:
+# aplikasi web (moams-nuxt) dan dua layanan Python di dalamnya
+# (moams-nuxt/layanan-analisis, moams-nuxt/layanan-satelit).
+# Dokumen pendukung, skrip pembuat dokumen, dan alat lain disimpan lokal saja.
+/*
+!/.gitignore
+!/.gitattributes
+!/moams-nuxt/
+
+# ---------------------------------------------------------------- kredensial
+.env
+.env.*
+*.env
+!/moams-nuxt/.env.example
+!/moams-nuxt/layanan-satelit/.env.example
+
+# ---------------------------------------------------------------- umum
+__pycache__/
+*.py[cod]
+*.log
+*.pid
+*.tar.gz
+*.tgz
+*.zip
+*.rar
+*.docx
+*.pdf
+.venv/
+.pytest_cache/
+# Templat laporan Word dibutuhkan layanan analisis.
+!/moams-nuxt/layanan-analisis/templat/*.docx
+
+# ---------------------------------------------------------------- moams-nuxt
+moams-nuxt/node_modules/
+moams-nuxt/.nuxt/
+moams-nuxt/.output/
+# Data runtime lokal: data aset, unggahan, cadangan, laporan monitoring.
+moams-nuxt/server/data/
+moams-nuxt/_*
+moams-nuxt/*.port
+# Data lokal layanan Python dan cadangan saat deploy di VM.
+moams-nuxt/layanan-*/data/
+moams-nuxt/layanan-*/cadangan-*/
+*.fase1-*
+*.sebelum-*
+moams-nuxt/parked/

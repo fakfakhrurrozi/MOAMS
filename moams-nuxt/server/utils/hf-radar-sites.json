@@ -1,0 +1,286 @@
+{
+ "source": "List koordinat dan frekuensi_Array.xlsx",
+ "sites": [
+  {
+   "aoi": 1,
+   "aoiName": "Selat Sunda",
+   "site": "Tanjung Lesung",
+   "frequency": "16.100 - 16.200 MHz dan 26.200 - 26.350 MHz",
+   "longitude": 105.650875,
+   "latitude": -6.48092,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 1,
+   "aoiName": "Selat Sunda",
+   "site": "Carita",
+   "frequency": "16.100 - 16.200 MHz dan 26.200 - 26.350 MHz",
+   "longitude": 105.82528,
+   "latitude": -6.239177,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 2,
+   "aoiName": "Perairan Selayar",
+   "site": "Opu Karajeng",
+   "frequency": "16.100 - 16.200 MHz dan 26.200 - 26.350 MHz",
+   "longitude": 120.4511111,
+   "latitude": -5.9019444,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 2,
+   "aoiName": "Perairan Selayar",
+   "site": "Merpati",
+   "frequency": "16.100 - 16.200 MHz dan 26.200 - 26.350 MHz",
+   "longitude": 120.2044444,
+   "latitude": -5.5533333,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 3,
+   "aoiName": "Perairan Natuna",
+   "site": "Teluk Buton",
+   "frequency": "16.100 - 16.200 MHz dan 26.200 - 26.350 MHz",
+   "longitude": 108.231161,
+   "latitude": 4.151578,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 3,
+   "aoiName": "Perairan Natuna",
+   "site": "Tanjung",
+   "frequency": "16.100 - 16.200 MHz dan 26.200 - 26.350 MHz",
+   "longitude": 108.331414,
+   "latitude": 4.025514,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 4,
+   "aoiName": "Perairan Sumatra Barat",
+   "site": "Al-Hakim",
+   "frequency": "16.100 - 16.200 MHz dan 26.200 - 26.350 MHz",
+   "longitude": 100.353091,
+   "latitude": -0.96136,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 4,
+   "aoiName": "Perairan Sumatra Barat",
+   "site": "Anas",
+   "frequency": "16.100 - 16.200 MHz dan 26.200 - 26.350 MHz",
+   "longitude": 100.119482,
+   "latitude": -0.633124,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 5,
+   "aoiName": "Perairan Yogyakarta",
+   "site": "Glagah",
+   "frequency": "9.305 - 9.355 MHz dan 16.100 - 16.200 MHz",
+   "longitude": 110.066273,
+   "latitude": -7.912174,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 5,
+   "aoiName": "Perairan Yogyakarta",
+   "site": "Pandan",
+   "frequency": "9.305 - 9.355 MHz dan 16.100 - 16.200 MHz",
+   "longitude": 109.57686,
+   "latitude": -7.774562,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 6,
+   "aoiName": "Perairan Jawa Timur",
+   "site": "Javasindo",
+   "frequency": "16.100 - 16.200 MHz dan 26.200 - 26.350 MHz",
+   "longitude": 112.6455083,
+   "latitude": -7.0340667,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 6,
+   "aoiName": "Perairan Jawa Timur",
+   "site": "Bancaran",
+   "frequency": "16.100 - 16.200 MHz dan 26.200 - 26.350 MHz",
+   "longitude": 112.7692361,
+   "latitude": -7.0015667,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 7,
+   "aoiName": "Perairan NTT",
+   "site": "Teres",
+   "frequency": "9.305 - 9.355 MHz dan 16.100 - 16.200 MHz",
+   "longitude": 123.904325,
+   "latitude": -10.303065,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 7,
+   "aoiName": "Perairan NTT",
+   "site": "Haubenkase",
+   "frequency": "9.305 - 9.355 MHz dan 16.100 - 16.200 MHz",
+   "longitude": 123.734691,
+   "latitude": -10.357896,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 8,
+   "aoiName": "Perairan IKN",
+   "site": "Apiapi",
+   "frequency": "9.305 - 9.355 MHz dan 16.100 - 16.200 MHz",
+   "longitude": 116.571675,
+   "latitude": -1.436925,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 8,
+   "aoiName": "Perairan IKN",
+   "site": "Lamaru",
+   "frequency": "proses perijinan lahan",
+   "longitude": 117.0046667,
+   "latitude": -1.1930944,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 9,
+   "aoiName": "Perairan Aceh",
+   "site": "Lamteungoh",
+   "frequency": "9.305 - 9.355 MHz dan 16.100 - 16.200 MHz",
+   "longitude": 95.255532,
+   "latitude": 5.548255,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 9,
+   "aoiName": "Perairan Aceh",
+   "site": "Ujongbatee",
+   "frequency": "9.305 - 9.355 MHz dan 16.100 - 16.200 MHz",
+   "longitude": 95.428063,
+   "latitude": 5.654357,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 10,
+   "aoiName": "Perairan Sulawesi Utara",
+   "site": "Lolak",
+   "frequency": "9.305 - 9.355 MHz dan 16.100 - 16.200 MHz",
+   "longitude": 124.012367,
+   "latitude": 0.890585,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 10,
+   "aoiName": "Perairan Sulawesi Utara",
+   "site": "Poigar",
+   "frequency": "9.305 - 9.355 MHz dan 16.100 - 16.200 MHz",
+   "longitude": 124.293129,
+   "latitude": 1.006278,
+   "status": "Installed",
+   "type": "Array"
+  },
+  {
+   "aoi": 11,
+   "aoiName": "Selat Bali",
+   "site": "Waru",
+   "frequency": "",
+   "longitude": 114.3996833,
+   "latitude": -8.1536667,
+   "status": "",
+   "type": "Monopole"
+  },
+  {
+   "aoi": 11,
+   "aoiName": "Selat Bali",
+   "site": "Boom",
+   "frequency": "",
+   "longitude": 114.3857,
+   "latitude": -8.20405,
+   "status": "",
+   "type": "Monopole"
+  },
+  {
+   "aoi": 12,
+   "aoiName": "Labuan Bajo",
+   "site": "Kara",
+   "frequency": "",
+   "longitude": 119.8627833,
+   "latitude": -8.4482333,
+   "status": "",
+   "type": "Monopole"
+  },
+  {
+   "aoi": 12,
+   "aoiName": "Labuan Bajo",
+   "site": "Lawa",
+   "frequency": "",
+   "longitude": 119.5842667,
+   "latitude": -8.45195,
+   "status": "",
+   "type": "Monopole"
+  },
+  {
+   "aoi": 13,
+   "aoiName": "Selat Lombok",
+   "site": "Sera",
+   "frequency": "",
+   "longitude": 115.6692333,
+   "latitude": -8.4450833,
+   "status": "",
+   "type": "Monopole"
+  },
+  {
+   "aoi": 13,
+   "aoiName": "Selat Lombok",
+   "site": "Tiga",
+   "frequency": "",
+   "longitude": 115.4886333,
+   "latitude": -8.5478833,
+   "status": "",
+   "type": "Monopole"
+  },
+  {
+   "aoi": 14,
+   "aoiName": "Selat Sunda",
+   "site": "Dali",
+   "frequency": "",
+   "longitude": 105.981,
+   "latitude": -5.9937,
+   "status": "",
+   "type": "Monopole"
+  },
+  {
+   "aoi": 14,
+   "aoiName": "Selat Sunda",
+   "site": "Batu",
+   "frequency": "",
+   "longitude": 106.0075,
+   "latitude": -5.9094833,
+   "status": "",
+   "type": "Monopole"
+  }
+ ],
+ "note": "Diperbarui 19 Nov 2026: AOI 2/6/8 terpasang (koordinat WERA/Google Earth), bujur Glagah, kode situs Monopoles."
+}

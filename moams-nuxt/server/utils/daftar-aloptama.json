@@ -1,0 +1,2403 @@
+{
+ "version": "daftar-aloptama-2026-10",
+ "sources": [
+  "Daftar Aloptama (1).xlsx",
+  "Daftar Kontak Crew Kapal Project VAWS-1-23042026.xlsx"
+ ],
+ "networks": [
+  {
+   "instrument": "Marine Automatic Weather Station (MAWS)",
+   "parameters": [
+    "Suhu udara",
+    "Tekanan udara",
+    "Kecepatan dan arah angin",
+    "Kelembaban udara",
+    "Curah Hujan",
+    "Radiasi matahari",
+    "Suhu permukaan laut",
+    "Tinggi muka laut (pasang surut)",
+    "pH",
+    "Salinitas air laut"
+   ],
+   "dataFormat": "CSV (Comma Separated Value)",
+   "amount": 40,
+   "dataInterval": "10 Menit",
+   "availability": "25 April 2022 - Sekarang"
+  },
+  {
+   "instrument": "Vessel Automatic Weather Station (VAWS)",
+   "parameters": [
+    "Suhu udara",
+    "Tekanan udara",
+    "Kecepatan dan arah angin",
+    "Kelembaban udara",
+    "Suhu permukaan laut"
+   ],
+   "dataFormat": "CSV (Comma Separated Value)",
+   "amount": 39,
+   "dataInterval": "1 Jam (ada 1 kapal yang intervalnya setiap 15 menit)",
+   "availability": "11 Juli 2022- Sekarang"
+  },
+  {
+   "instrument": "High-Frequency Radar (HF Radar)",
+   "parameters": [
+    "Kecepatan dan arah arus total",
+    "Kecepatan radial",
+    "Tinggi dan periode gelombang"
+   ],
+   "dataFormat": "nc (netcdf); ruv (text); wls (text)",
+   "amount": 8,
+   "dataInterval": "10 Menit",
+   "availability": "November 2018-Sekarang"
+  },
+  {
+   "instrument": "Wave Recorder",
+   "parameters": [
+    "Arah Gelombang",
+    "Tinggi Gelombang",
+    "Periode Gelombang"
+   ],
+   "dataFormat": "CSV (Comma Separated Value)",
+   "amount": 1,
+   "dataInterval": "1 Menit",
+   "availability": "Desember 2018-Sekarang"
+  },
+  {
+   "instrument": "Acoustic Doppler Current Profilers (ADCP)",
+   "parameters": [
+    "Kecepatan dan arah arus",
+    "Suhu permukaan laut"
+   ],
+   "dataFormat": "",
+   "amount": null,
+   "dataInterval": "",
+   "availability": ""
+  },
+  {
+   "instrument": "Automatic Weather Station (AWS) Portable",
+   "parameters": [
+    "Suhu udara",
+    "Tekanan udara",
+    "Kecepatan dan arah angin",
+    "Kelembaban udara",
+    "Suhu permukaan laut"
+   ],
+   "dataFormat": "CSV (Comma Separated Value)",
+   "amount": null,
+   "dataInterval": "",
+   "availability": ""
+  },
+  {
+   "instrument": "Current Meter",
+   "parameters": [
+    "Kecepatan dan arah arus",
+    "Suhu permukaan laut",
+    "Tekanan udara",
+    "Salinitas air laut"
+   ],
+   "dataFormat": "CSV (Comma Separated Value)",
+   "amount": null,
+   "dataInterval": "",
+   "availability": ""
+  },
+  {
+   "instrument": "Spotter Buoy",
+   "parameters": [
+    "Kecepatan dan arah arus",
+    "Kecepatan dan arah angin",
+    "Suhu permukaan laut",
+    "Suhu udara",
+    "Tekanan udara",
+    "Tinggi Gelombang dan Arah Gelombang"
+   ],
+   "dataFormat": "",
+   "amount": null,
+   "dataInterval": "",
+   "availability": ""
+  },
+  {
+   "instrument": "X-Band Radar",
+   "parameters": [
+    "Komponen Arus U dan V",
+    "Panjang Gelombang",
+    "Periode Gelombang",
+    "Tinggi Gelombang Significant",
+    "Kedalaman"
+   ],
+   "dataFormat": "HRC (equivalent with ASCII); nc (netcdf)",
+   "amount": 3,
+   "dataInterval": "10 Menit",
+   "availability": "November 2025-Sekarang"
+  }
+ ],
+ "aws": [
+  {
+   "bmkgId": "3000000001",
+   "name": "AWS Maritim Bungus",
+   "port": "Pelabuhan Bungus",
+   "responsibleUnit": "Sta. Met. Kelas IV Maritim Teluk Bayur - Padang",
+   "district": "Bungus Teluk Kabung",
+   "village": "Bungus Barat",
+   "latitude": -1.02957,
+   "longitude": 100.3959,
+   "procurementYear": 2014,
+   "logger": "Campbell Scientific CR1000X"
+  },
+  {
+   "bmkgId": "3000000002",
+   "name": "AWS Maritim Kendari",
+   "port": "Pelabuhan Kendari",
+   "responsibleUnit": "Sta. Met. Kelas II Maritim Kendari",
+   "district": "Kendari",
+   "village": "Kandai",
+   "latitude": -3.972962,
+   "longitude": 122.583234,
+   "procurementYear": 2014,
+   "logger": "Campbell Scientific CR1000"
+  },
+  {
+   "bmkgId": "3000000004",
+   "name": "AWS Maritim Bakauheni",
+   "port": "Pelabuhan Bakauheni",
+   "responsibleUnit": "Sta. Met. Kelas IV Maritim Panjang - Bandar Lampung",
+   "district": "Bakauheni",
+   "village": "Bakauheni",
+   "latitude": -5.86973,
+   "longitude": 105.755494,
+   "procurementYear": 2013,
+   "logger": "Vaisala QML201"
+  },
+  {
+   "bmkgId": "3000000006",
+   "name": "AWS Maritim Tanjung Perak",
+   "port": "Pelabuhan Tanjung Perak",
+   "responsibleUnit": "Sta. Met. Kelas II Maritim Tanjung Perak - Surabaya",
+   "district": "Semampir",
+   "village": "Ujung",
+   "latitude": -7.196366,
+   "longitude": 112.741795,
+   "procurementYear": 2013,
+   "logger": "Vaisala QML201"
+  },
+  {
+   "bmkgId": "3000000007",
+   "name": "AWS Maritim Banyuwangi/Ketapang",
+   "port": "Pelabuhan Ketapang",
+   "responsibleUnit": "Sta. Met. Kelas III Banyuwangi",
+   "district": "Kalipuro",
+   "village": "Bulusan",
+   "latitude": -8.142775,
+   "longitude": 114.401037,
+   "procurementYear": 2013,
+   "logger": "Vaisala QML201"
+  },
+  {
+   "bmkgId": "3000000008",
+   "name": "AWS Maritim Maumere",
+   "port": "",
+   "responsibleUnit": "Sta. Met. Kelas III Fransiskus Xaverius Seda - Sikka",
+   "district": "Alok Timur",
+   "village": "Kota Baru",
+   "latitude": -8.62125,
+   "longitude": 122.219722,
+   "procurementYear": 2014,
+   "logger": "Campbell Scientific CR1000"
+  },
+  {
+   "bmkgId": "3000000009",
+   "name": "AWS Maritim Tanjung Priok",
+   "port": "Pelabuhan Tanjung Priok",
+   "responsibleUnit": "Sta. Met. Kelas I Maritim Tanjung Priok - Jakarta Utara",
+   "district": "Tanjung Priok",
+   "village": "Pulau Pondok Dayung",
+   "latitude": -6.100232,
+   "longitude": 106.877125,
+   "procurementYear": 2014,
+   "logger": "Campbell Scientific CR1000"
+  },
+  {
+   "bmkgId": "3000000010",
+   "name": "AWS Maritim Bitung",
+   "port": "Pelabuhan Bitung",
+   "responsibleUnit": "Sta. Met. Kelas II Maritim Bitung",
+   "district": "Aertembaga",
+   "village": "Tandurusa",
+   "latitude": 1.458697,
+   "longitude": 125.217993,
+   "procurementYear": 2012,
+   "logger": "Vaisala QML201"
+  },
+  {
+   "bmkgId": "3000000011",
+   "name": "AWS Maritim Pontianak",
+   "port": "Pelabuhan Pontianak",
+   "responsibleUnit": "Sta. Met. Kelas IV Maritim Pontianak",
+   "district": "Pontianak Kota",
+   "village": "Tengah",
+   "latitude": -0.02048,
+   "longitude": 109.3378,
+   "procurementYear": 2006,
+   "logger": "Campbell Scientific CR1000X"
+  },
+  {
+   "bmkgId": "3000000012",
+   "name": "AWS Maritim Lembar-Lombok",
+   "port": "Pelabuhan Lembar",
+   "responsibleUnit": "Sta. Met. Kelas II Zainuddin Abdul Madjid - Lombok",
+   "district": "Lembar",
+   "village": "Lembar",
+   "latitude": -8.730206,
+   "longitude": 116.073726,
+   "procurementYear": 2014,
+   "logger": "Vaisala QML201"
+  },
+  {
+   "bmkgId": "3000000014",
+   "name": "AWS Maritim Semarang",
+   "port": "Pelabuhan Tanjung Mas",
+   "responsibleUnit": "Sta. Met. Kelas II Maritim Tanjung Emas - Semarang",
+   "district": "Semarang Utara",
+   "village": "Tanjung Mas",
+   "latitude": -6.94351,
+   "longitude": 110.43131,
+   "procurementYear": 2014,
+   "logger": "Campbell Scientific CR1000X"
+  },
+  {
+   "bmkgId": "3000000015",
+   "name": "AWS Maritim Paotere",
+   "port": "Pelabuhan Paotere",
+   "responsibleUnit": "Sta. Met. Kelas II Maritim Paotere - Makassar",
+   "district": "Ujung Tanah",
+   "village": "Gusung",
+   "latitude": -5.110364,
+   "longitude": 119.419747,
+   "procurementYear": 2014,
+   "logger": "Campbell Scientific CR1000X"
+  },
+  {
+   "bmkgId": "3000000016",
+   "name": "AWS Maritim Merak",
+   "port": "Pelabuhan Merak",
+   "responsibleUnit": "Sta. Met. Kelas I Maritim Merak - Cilegon",
+   "district": "Pulomerak",
+   "village": "Mekarsari",
+   "latitude": -5.931456,
+   "longitude": 105.996233,
+   "procurementYear": 2013,
+   "logger": "Campbell Scientific CR3000"
+  },
+  {
+   "bmkgId": "3000000017",
+   "name": "AWS Maritim Cilacap",
+   "port": "Pelabuhan Cilacap",
+   "responsibleUnit": "Sta. Met. Kelas III Tunggul Wulung - Cilacap",
+   "district": "Cilacap Selatan",
+   "village": "Karangmulia",
+   "latitude": -7.724845,
+   "longitude": 109.023,
+   "procurementYear": 2015,
+   "logger": "Campbell Scientific CR1000"
+  },
+  {
+   "bmkgId": "3000000018",
+   "name": "AWS Maritim Kep. Seribu",
+   "port": "",
+   "responsibleUnit": "Sta. Met. Kelas I Maritim Tanjung Priok - Jakarta Utara",
+   "district": "Kepulauan Seribu Utara",
+   "village": "Pulau Kelapa",
+   "latitude": -5.6554576,
+   "longitude": 106.573891,
+   "procurementYear": 2013,
+   "logger": "Campbell Scientific CR1000X"
+  },
+  {
+   "bmkgId": "3000000020",
+   "name": "AWS Maritim Kota Baru Kalsel",
+   "port": "Pelabuhan Pendaratan Ikan Saijaan",
+   "responsibleUnit": "Sta. Met. Kelas III Gusti Syamsir Alam - Kotabaru",
+   "district": "Pulau Laut Utara",
+   "village": "Sungai Taib",
+   "latitude": -3.27134,
+   "longitude": 116.18007,
+   "procurementYear": 2015,
+   "logger": "Campbell Scientific CR1000"
+  },
+  {
+   "bmkgId": "3000000022",
+   "name": "AWS Maritim Belinyu",
+   "port": "Pelabuhan Belinyu",
+   "responsibleUnit": "Sta. Met. Kelas I Depati Amir - Pangkal Pinang",
+   "district": "Belinyu",
+   "village": "Air Jukung",
+   "latitude": -1.629848,
+   "longitude": 105.733411,
+   "procurementYear": 2015,
+   "logger": "Campbell Scientific CR1000X"
+  },
+  {
+   "bmkgId": "3000000023",
+   "name": "AWS Maritim Tanjung Balai Karimun",
+   "port": "Pelabuhan Tanjung Balai Karimun",
+   "responsibleUnit": "Sta. Met. Kelas IV Raja Haji Abdullah - Karimun",
+   "district": "Karimun",
+   "village": "Tanjung Balai Karimun",
+   "latitude": 0.98813,
+   "longitude": 103.43532,
+   "procurementYear": 2015,
+   "logger": "Campbell Scientific CR1000"
+  },
+  {
+   "bmkgId": "3000000024",
+   "name": "AWS Maritim Pemenang",
+   "port": "",
+   "responsibleUnit": "Sta. Met. Kelas II Zainuddin Abdul Madjid - Lombok",
+   "district": "Pemenang",
+   "village": "Malaka",
+   "latitude": -8.44178,
+   "longitude": 116.09444,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR6"
+  },
+  {
+   "bmkgId": "3000000025",
+   "name": "AWS Maritim Bau Bau",
+   "port": "Pelabuhan Bau Bau",
+   "responsibleUnit": "Sta. Met. Kelas III Betoambari - Baubau",
+   "district": "Wolio",
+   "village": "Batulo",
+   "latitude": -5.45712888888888,
+   "longitude": 122.61576,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR1000X"
+  },
+  {
+   "bmkgId": "3000000027",
+   "name": "AWS Maritim Ciwandan",
+   "port": "Pelabuhan Ciwandan",
+   "responsibleUnit": "Sta. Met. Kelas I Maritim Merak - Cilegon",
+   "district": "Ciwandan",
+   "village": "Tegalratu",
+   "latitude": -6.014822,
+   "longitude": 105.951525,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR6"
+  },
+  {
+   "bmkgId": "3000000028",
+   "name": "AWS Maritim Ambon",
+   "port": "Pelabuhan Yos Sudarso Ambon",
+   "responsibleUnit": "Sta. Met. Kelas IV Maritim Ambon",
+   "district": "Nusaniwe",
+   "village": "Silale",
+   "latitude": -3.696242,
+   "longitude": 128.173943,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR1000X"
+  },
+  {
+   "bmkgId": "3000000029",
+   "name": "AWS Maritim Jayapura",
+   "port": "Pelabuhan Jayapura",
+   "responsibleUnit": "Sta. Met. Kelas III Maritim Dok II - Jayapura",
+   "district": "Jayapura Utara",
+   "village": "Mandala",
+   "latitude": -2.535071,
+   "longitude": 140.718554,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR6"
+  },
+  {
+   "bmkgId": "3000000030",
+   "name": "AWS Maritim Batam",
+   "port": "Pelabuhan Batu Ampar Batam",
+   "responsibleUnit": "Sta. Met. Kelas I Hang Nadim - Batam",
+   "district": "Batu Ampar",
+   "village": "Batu Merah",
+   "latitude": 1.1647222,
+   "longitude": 103.99667,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR1000X"
+  },
+  {
+   "bmkgId": "3000000031",
+   "name": "AWS Maritim Probolinggo",
+   "port": "Pelabuhan Mayangan",
+   "responsibleUnit": "Sta. Met. Kelas II Maritim Tanjung Perak - Surabaya",
+   "district": "Mayangan",
+   "village": "Mangunharjo",
+   "latitude": -7.726563,
+   "longitude": 113.225716,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR1000X"
+  },
+  {
+   "bmkgId": "3000000032",
+   "name": "AWS Maritim Nunukan",
+   "port": "Pelabuhan Nunukan",
+   "responsibleUnit": "Sta. Met. Kelas III Yuvai Semaring - Nunukan",
+   "district": "Nunukan",
+   "village": "Nunukan Timur",
+   "latitude": 4.145324,
+   "longitude": 117.665538,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR6"
+  },
+  {
+   "bmkgId": "3000000033",
+   "name": "AWS Maritim Balikpapan",
+   "port": "(Dermaga KKT)",
+   "responsibleUnit": "Sta. Met. Kelas I Sultan Aji Muhammad Sulaiman Sepinggan - Balikpapan",
+   "district": "Balikpapan Barat",
+   "village": "Kariangau",
+   "latitude": -1.162981,
+   "longitude": 116.780232,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR6"
+  },
+  {
+   "bmkgId": "3000000034",
+   "name": "AWS Maritim Benoa",
+   "port": "Pelabuhan Benoa",
+   "responsibleUnit": "Sta. Met. Kelas I I Gusti Ngurah Rai - Badung",
+   "district": "Denpasar Selatan",
+   "village": "Pedungan",
+   "latitude": -8.747114,
+   "longitude": 115.208687,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR6"
+  },
+  {
+   "bmkgId": "3000000035",
+   "name": "AWS Maritim Sorong",
+   "port": "Pelabuhan Sorong",
+   "responsibleUnit": "Sta. Met. Kelas I Domine Eduard Osok - Sorong",
+   "district": "Sorong Manoi",
+   "village": "Malawei",
+   "latitude": -0.888814,
+   "longitude": 131.26657,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR6"
+  },
+  {
+   "bmkgId": "3000000036",
+   "name": "AWS Maritim Kupang",
+   "port": "Pelabuhan Tenau",
+   "responsibleUnit": "Sta. Met. Kelas IV Maritim Tenau - Kupang",
+   "district": "Alak",
+   "village": "Alak",
+   "latitude": -10.188707,
+   "longitude": 123.527018,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR6"
+  },
+  {
+   "bmkgId": "3000000037",
+   "name": "AWS Maritim Ternate",
+   "port": "Pelabuhan Ternate",
+   "responsibleUnit": "Sta. Met. Kelas I Sultan Babullah - Ternate",
+   "district": "Kota Ternate Utara",
+   "village": "Sangaji Utara",
+   "latitude": 0.813629,
+   "longitude": 127.388821,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR6"
+  },
+  {
+   "bmkgId": "3000000038",
+   "name": "AWS Maritim Sabang",
+   "port": "Pelabuhan Balohan",
+   "responsibleUnit": "Sta. Met. Kelas III Maimun Saleh - Sabang",
+   "district": "Sukajaya",
+   "village": "Balohan",
+   "latitude": 5.826,
+   "longitude": 95.346,
+   "procurementYear": 2017,
+   "logger": "Campbell Scientific CR6"
+  },
+  {
+   "bmkgId": "3000000046",
+   "name": "AWS Maritim Gilimanuk",
+   "port": "Pelabuhan Gilimanuk",
+   "responsibleUnit": "Sta. Met. Kelas I I Gusti Ngurah Rai - Badung",
+   "district": "Melaya",
+   "village": "Gilimanuk",
+   "latitude": -8.160832,
+   "longitude": 114.437063,
+   "procurementYear": 2021,
+   "logger": "Campbell Scientific CR1000X"
+  },
+  {
+   "bmkgId": "3000000047",
+   "name": "AWS Maritim Padangbai",
+   "port": "Pelabuhan Padangbai",
+   "responsibleUnit": "Sta. Met. Kelas I I Gusti Ngurah Rai - Badung",
+   "district": "Manggis",
+   "village": "Padangbai",
+   "latitude": -8.533684,
+   "longitude": 115.508937,
+   "procurementYear": 2021,
+   "logger": "Campbell Scientific CR1000X"
+  },
+  {
+   "bmkgId": "3000000026",
+   "name": "AWS Maritim Tigaras Toba",
+   "port": "Pelabuhan Tigaras Toba",
+   "responsibleUnit": "Sta. Met. Kelas II Silangit - Tapanuli Utara",
+   "district": "Dolok Pardamean",
+   "village": "Tigaras",
+   "latitude": 2.7980489,
+   "longitude": 98.7885096,
+   "procurementYear": 2018,
+   "logger": "Campbell Scientific CR1000"
+  }
+ ],
+ "awsFunding": {
+  "BUNGUS": "RM",
+  "KENDARI": "RM",
+  "BAKAUHENI": "RM",
+  "TANJUNG PERAK": "RM",
+  "BANYUWANGI KETAPANG": "RM",
+  "MAUMERE": "RM",
+  "TANJUNG PRIOK": "RM",
+  "BITUNG": "RM",
+  "PONTIANAK": "RM",
+  "LEMBAR LOMBOK": "RM",
+  "SEMARANG": "RM",
+  "PAOTERE": "RM",
+  "MERAK": "RM",
+  "CILACAP": "RM",
+  "KEP SERIBU": "RM",
+  "KOTA BARU KALSEL": "RM",
+  "BELINYU": "RM",
+  "TANJUNG BALAI KARIMUN": "RM",
+  "PEMENANG": "RM",
+  "BAU BAU": "RM",
+  "CILEGON": "RM",
+  "AMBON": "RM",
+  "JAYAPURA": "RM",
+  "BATAM": "RM",
+  "PROBOLINGGO": "RM",
+  "NUNUKAN": "RM",
+  "BALIKPAPAN": "RM",
+  "BENOA": "RM",
+  "SORONG": "RM",
+  "KUPANG": "RM",
+  "TERNATE": "RM",
+  "SABANG": "RM",
+  "GILIMANUK": "RM",
+  "PADANGBAI": "RM",
+  "TIGARAS TOBA": "RM"
+ },
+ "maws": [
+  {
+   "key": "BAJOE",
+   "name": "MAWS Bajoe",
+   "port": "Pelabuhan Bajoe",
+   "district": "Tanete Riattang Timur",
+   "village": "Bajoe",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Maritim Paotere - Makassar",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "PKS",
+   "event": ""
+  },
+  {
+   "key": "JAMBI",
+   "name": "MAWS Jambi",
+   "port": "Pelabuhan Jambi",
+   "district": "Tungkal Ilir",
+   "village": "Tungkal I",
+   "responsibleUnit": "Stasiun Meteorologi Kelas I Sultan Thaha - Jambi",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "Pinjam Pakai Lahan",
+   "event": ""
+  },
+  {
+   "key": "KIJING",
+   "name": "MAWS Kijing",
+   "port": "Pelabuhan Kijing",
+   "district": "Sungai Kunyit",
+   "village": "Sungai Kunyit Laut",
+   "responsibleUnit": "Stasiun Meteorologi Kelas IV Maritim Pontianak",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "Pinjam Pakai Lahan",
+   "event": ""
+  },
+  {
+   "key": "KUALA TANJUNG",
+   "name": "MAWS Kuala Tanjung",
+   "port": "Pelabuhan Kuala Tanjung",
+   "district": "Sei Suka",
+   "village": "Kuala Tanjung",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Maritim Belawan - Medan",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "",
+   "event": ""
+  },
+  {
+   "key": "LABUAN BAJO",
+   "name": "MAWS Labuan Bajo",
+   "port": "Pelabuhan Labuan Bajo",
+   "district": "Komodo",
+   "village": "Wae Kelambu",
+   "responsibleUnit": "Stasiun Meteorologi Kelas IV Komodo - Manggarai Barat",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "Pinjam Pakai Lahan",
+   "event": ""
+  },
+  {
+   "key": "LIKUPANG",
+   "name": "MAWS Likupang",
+   "port": "Pelabuhan Likupang",
+   "district": "Likupang Barat",
+   "village": "Munte",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Maritim Bitung",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "Pinjam Pakai Lahan",
+   "event": ""
+  },
+  {
+   "key": "MALANG",
+   "name": "MAWS Malang",
+   "port": "Pelabuhan Malang",
+   "district": "Sumbermanjing Wetan",
+   "village": "Tambakrejo",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Maritim Tanjung Perak - Surabaya",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "",
+   "event": ""
+  },
+  {
+   "key": "MEULABOH",
+   "name": "MAWS Meulaboh",
+   "port": "Pelabuhan Meulaboh",
+   "district": "Samatiga",
+   "village": "Gampong Teungoh",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Cut Nyak Dhien Nagan Raya",
+   "condition": "DAMAGED",
+   "procurementYear": 2022,
+   "landStatus": "",
+   "event": "Terakhir mengirim data 4 April 2025"
+  },
+  {
+   "key": "NATUNA",
+   "name": "MAWS Natuna",
+   "port": "Pelabuhan Penagi",
+   "district": "Bunguran Utara",
+   "village": "Teluk Buton",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Ranai - Natuna",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "PALEMBANG",
+   "name": "MAWS Palembang",
+   "port": "Pelabuhan Tanjung Api-api Banyuasin",
+   "district": "Banyuasin II",
+   "village": "Sungsang IV",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Sultan Mahmud Badaruddin II - Palembang",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "Pinjam Pakai Lahan",
+   "event": ""
+  },
+  {
+   "key": "PALU",
+   "name": "MAWS Palu",
+   "port": "Pelabuhan Pantoloan",
+   "district": "Palu Utara",
+   "village": "Pantoloan",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Mutiara Sis-Al Jufri - Palu",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "",
+   "event": ""
+  },
+  {
+   "key": "PANGKALAN BUN",
+   "name": "MAWS Pangkalan Bun",
+   "port": "Pelabuhan Pangkalan Bun",
+   "district": "Kumai",
+   "village": "Kumai Hulu",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Iskandar - Kotawaringin Barat",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "",
+   "event": ""
+  },
+  {
+   "key": "PANJANG",
+   "name": "MAWS Panjang",
+   "port": "Pelabuhan Panjang",
+   "district": "Panjang",
+   "village": "Panjang Utara",
+   "responsibleUnit": "Stasiun Meteorologi Kelas IV Maritim Panjang - Bandar Lampung",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "",
+   "event": ""
+  },
+  {
+   "key": "PATIMBAN",
+   "name": "MAWS Patimban",
+   "port": "Pelabuhan Patimban",
+   "district": "Pusakanagara",
+   "village": "Patimban",
+   "responsibleUnit": "Stasiun Meteorologi Kelas I Maritim Tanjung Priok - Jakarta Utara",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "REMBANG",
+   "name": "MAWS Rembang",
+   "port": "Pelabuhan Rembang",
+   "district": "Rembang",
+   "village": "Tasikagung",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Maritim Tanjung Emas - Semarang",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "Pinjam Pakai Lahan",
+   "event": ""
+  },
+  {
+   "key": "SADENG",
+   "name": "MAWS Sadeng",
+   "port": "Pelabuhan Sadeng",
+   "district": "Girisubo",
+   "village": "Songbanyu",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Yogyakarta Internasional Airport",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "Pinjam Pakai Lahan",
+   "event": ""
+  },
+  {
+   "key": "SAMARINDA",
+   "name": "MAWS Samarinda",
+   "port": "Pelabuhan Samarinda",
+   "district": "Anggana",
+   "village": "Sepatin",
+   "responsibleUnit": "Sta. Met. Kelas III Aji Pangeran Tumenggung Pranoto Samarinda",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "PKS",
+   "event": ""
+  },
+  {
+   "key": "SIBOLGA",
+   "name": "MAWS Sibolga",
+   "port": "Pelabuhan Sibolga",
+   "district": "Sibolga Sambas",
+   "village": "Pancuran Bambu",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III F.L. Tobing - Tapanuli Tengah",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "",
+   "event": ""
+  },
+  {
+   "key": "TARAKAN",
+   "name": "MAWS Tarakan",
+   "port": "Pelabuhan Tarakan",
+   "district": "Tarakan Timur",
+   "village": "Lingkas Ujung",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Juwata - Tarakan",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "MANOKWARI",
+   "name": "MAWS Manokwari",
+   "port": "Pelabuhan Manokwari",
+   "district": "Manokwari Barat",
+   "village": "Manokwari Barat",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Rendani - Manokwari",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "ULEE LHEUE",
+   "name": "MAWS Ulee lheue",
+   "port": "Pelabuhan Ulee lhuee",
+   "district": "Meuraxa",
+   "village": "Ulee Lheue",
+   "responsibleUnit": "Stasiun Meteorologi Kelas I Sultan Iskandar Muda - Banda Aceh",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "landStatus": "",
+   "event": ""
+  },
+  {
+   "key": "BELAWAN",
+   "name": "MAWS Belawan",
+   "port": "Pelabuhan Belawan",
+   "district": "Medan Belawan",
+   "village": "Belawan I",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Maritim Belawan - Medan",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "",
+   "event": ""
+  },
+  {
+   "key": "LARANTUKA",
+   "name": "MAWS Larantuka",
+   "port": "Pelabuhan Larantuka",
+   "district": "Larantuka",
+   "village": "Postoh",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Gewayantana - Larantuka",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "MANADO",
+   "name": "MAWS Manado",
+   "port": "Pelabuhan Manado",
+   "district": "Tatapaan",
+   "village": "Wawontulap",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Maritim Bitung",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "PKS",
+   "event": ""
+  },
+  {
+   "key": "ROTE",
+   "name": "MAWS Rote",
+   "port": "Pelabuhan Ba'a",
+   "district": "Lobalain",
+   "village": "Namodale",
+   "responsibleUnit": "Sta. Met. Kelas III David Constantijn Saudale - Rote Ndao",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "TEGAL",
+   "name": "MAWS Tegal",
+   "port": "Pelabuhan Tegalsari",
+   "district": "Tegal Barat",
+   "village": "Tegalsari",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Maritim Tegal",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "SAUMLAKI",
+   "name": "MAWS Saumlaki",
+   "port": "Pelabuhan Saumlaki",
+   "district": "Tanimbar Selatan",
+   "village": "Olilit",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Mathilda Batlayeri - Saumlaki",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "PACIRAN",
+   "name": "MAWS Paciran",
+   "port": "Pelabuhan Paciran",
+   "district": "Paciran",
+   "village": "Tunggul",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Maritim Perak – Surabaya",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "KAYANGAN LOMBOK",
+   "name": "MAWS Kayangan Lombok",
+   "port": "Pelabuhan Kayangan Lombok",
+   "district": "Pringgabayana",
+   "village": "Labuhan Lombok",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Zainuddin Abdul Madjid (ZAM) - Lombok",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "AMBON",
+   "name": "MAWS Ambon",
+   "port": "Pelabuhan Ambon",
+   "district": "Nusaniwe",
+   "village": "Latuhalat",
+   "responsibleUnit": "Stasiun Meteorologi Kelas IV Maritim Ambon – Ambon",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Lahan BMKG",
+   "event": ""
+  },
+  {
+   "key": "BELANG BELANG",
+   "name": "MAWS Belang Belang",
+   "port": "Pelabuhan Belang-Belang",
+   "district": "Kalukku",
+   "village": "Belang-Belang",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Tampa Padang - Mamuju",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Pinjam Pakai Lahan / Surat izin",
+   "event": ""
+  },
+  {
+   "key": "BIAK",
+   "name": "MAWS Biak",
+   "port": "Pelabuhan Biak",
+   "district": "Biak Kota",
+   "village": "Waupnor",
+   "responsibleUnit": "Stasiun Meteorologi Kelas I Frans Kaisiepo - Biak",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "",
+   "event": ""
+  },
+  {
+   "key": "BIRA",
+   "name": "MAWS Bira",
+   "port": "Pelabuhan Bira",
+   "district": "Bonto Bahari",
+   "village": "Bira",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Maritim Paotere – Makassar",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "GARONGKONG",
+   "name": "MAWS Garongkong",
+   "port": "Pelabuhan Garongkong",
+   "district": "Barru",
+   "village": "Mangempang",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Maritim Paotere – Makassar",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "PKS / Surat Izin",
+   "event": ""
+  },
+  {
+   "key": "KARIMUNJAWA",
+   "name": "MAWS Karimunjawa",
+   "port": "Pelabuhan karimun Jawa",
+   "district": "Karimunjawa",
+   "village": "Karimunjawa",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Maritim Tanjung Emas - Semarang",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "MERAUKE",
+   "name": "MAWS Merauke",
+   "port": "Pelabuhan Merauke",
+   "district": "Merauke",
+   "village": "Karang Indah",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Mopah - Merauke",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "TANGKIANG LUWUK",
+   "name": "MAWS Tangkiang Luwuk",
+   "port": "Pelabuhan Tangkiang Luwuk",
+   "district": "Kintom",
+   "village": "Kalolos",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Syukuran Aminudin Amir Banggai - Luwuk",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Surat izin",
+   "event": ""
+  },
+  {
+   "key": "TIDORE",
+   "name": "MAWS Tidore",
+   "port": "Pelabuhan Trikora Tidore Kepulauan",
+   "district": "Tidore",
+   "village": "Goto",
+   "responsibleUnit": "Stasiun Meteorologi Kelas I Sultan Babullah - Ternate",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Pinjam Pakai Lahan / Surat izin",
+   "event": ""
+  },
+  {
+   "key": "TOROBULU",
+   "name": "MAWS Torobulu",
+   "port": "Pelabuhan Torobulu",
+   "district": "Laeya",
+   "village": "Torobulu",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Maritim Kendari – Kendari",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "",
+   "event": ""
+  },
+  {
+   "key": "TUAL",
+   "name": "MAWS Tual",
+   "port": "Pelabuhan Tual",
+   "district": "Pulau Dullah",
+   "village": "Tual",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Karel Sadsuitubun - Tual",
+   "condition": "GOOD",
+   "procurementYear": 2023,
+   "landStatus": "Pinjam Pakai Lahan",
+   "event": ""
+  }
+ ],
+ "vaws": [
+  {
+   "number": 1,
+   "vesselName": "KM GUNUNG DEMPO",
+   "installationDate": "2023-06-20",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 2,
+   "vesselName": "KM LEUSER",
+   "installationDate": "2023-03-23",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 3,
+   "vesselName": "KM DHARMA FERRY VII",
+   "installationDate": "2022-08-15",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 4,
+   "vesselName": "KM KIRANA",
+   "installationDate": "2022-11-16",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 5,
+   "vesselName": "KM SINABUNG",
+   "installationDate": "2023-03-27",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 6,
+   "vesselName": "KM KIRANA I",
+   "installationDate": "2022-09-08",
+   "pks": false,
+   "event": "Terbarkar di Tanjung Mas Semarang Tanggal 11 Agustus 2024",
+   "operator": "DLU"
+  },
+  {
+   "number": 7,
+   "vesselName": "KM DHARMA RUCITRA VII",
+   "installationDate": "2022-07-30",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 8,
+   "vesselName": "KM DHARMA KENCANA IX",
+   "installationDate": "2022-12-08",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 9,
+   "vesselName": "KMP LABUAN HAJI",
+   "installationDate": "2022-11-24",
+   "pks": false,
+   "event": "",
+   "operator": "ASDP BITUNG"
+  },
+  {
+   "number": 10,
+   "vesselName": "KM DHARMA KARTIKA III",
+   "installationDate": "2022-10-31",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 11,
+   "vesselName": "KM DHARMA KARTIKA IX",
+   "installationDate": "2022-08-18",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 12,
+   "vesselName": "KM PERDANA NUSANTARA",
+   "installationDate": "2022-11-13",
+   "pks": false,
+   "event": "",
+   "operator": "PT. JEMBATAN NUSANTARA"
+  },
+  {
+   "number": 13,
+   "vesselName": "KM KIRANA VII",
+   "installationDate": "2022-12-03",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 14,
+   "vesselName": "KM WICITRA DHARMA I",
+   "installationDate": "2022-12-12",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 15,
+   "vesselName": "KM KIRANA III",
+   "installationDate": "2022-08-03",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 16,
+   "vesselName": "KMP DALENTEWOBA",
+   "installationDate": "2022-11-29",
+   "pks": false,
+   "event": "",
+   "operator": "ASDP BITUNG"
+  },
+  {
+   "number": 17,
+   "vesselName": "KM DHARMA FERRY III",
+   "installationDate": "2022-10-25",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 18,
+   "vesselName": "KM DHARMA RUCITRA IX",
+   "installationDate": "2022-09-12",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 19,
+   "vesselName": "KM AWU",
+   "installationDate": "2023-03-20",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 20,
+   "vesselName": "KM BAHTERA NUSANTARA II",
+   "installationDate": "2023-04-14",
+   "pks": false,
+   "event": "",
+   "operator": "BPTD AMBON"
+  },
+  {
+   "number": 21,
+   "vesselName": "KMP MADANI",
+   "installationDate": "2023-02-10",
+   "pks": false,
+   "event": "",
+   "operator": "ASDP BITUNG"
+  },
+  {
+   "number": 22,
+   "vesselName": "KM DHARMA FERRY II",
+   "installationDate": "2022-09-10",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 23,
+   "vesselName": "KM SATYA KENCANA III",
+   "installationDate": "",
+   "pks": false,
+   "event": "Tenggelam di Pelabuhan Panglima Utar Kumai, Kalimantan Tengah19/10/2022.",
+   "operator": "DLU"
+  },
+  {
+   "number": 24,
+   "vesselName": "KM DHARMA KARTIKA VII",
+   "installationDate": "2022-09-20",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 25,
+   "vesselName": "KM DHARMA KENCANA VII",
+   "installationDate": "2022-08-09",
+   "pks": true,
+   "event": "",
+   "operator": "DLU"
+  },
+  {
+   "number": 26,
+   "vesselName": "KM LEGUNDI",
+   "installationDate": "2022-11-19",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 27,
+   "vesselName": "KMP ACEH HEBAT I",
+   "installationDate": "2023-01-21",
+   "pks": false,
+   "event": "",
+   "operator": "ASDP ACEH"
+  },
+  {
+   "number": 28,
+   "vesselName": "KM KELUD",
+   "installationDate": "2025-09-25",
+   "pks": false,
+   "event": "(KM Umsini Terbakar tanggal 10 Juni 2024 di Makassar, VAWS diganti ke KM Kelud)",
+   "operator": "PELNI"
+  },
+  {
+   "number": 29,
+   "vesselName": "KM LAMBELU",
+   "installationDate": "2023-03-20",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 30,
+   "vesselName": "KMP WAYANGAN",
+   "installationDate": "2023-03-09",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 31,
+   "vesselName": "KM PANGRANGO",
+   "installationDate": "2023-09-29",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 32,
+   "vesselName": "KM SIRIMAU",
+   "installationDate": "2023-06-21",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 33,
+   "vesselName": "KM BUKIT RAYA",
+   "installationDate": "2023-10-07",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 34,
+   "vesselName": "KM DOROLONDA",
+   "installationDate": "2023-07-26",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 35,
+   "vesselName": "KM WILIS",
+   "installationDate": "2023-08-12",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 36,
+   "vesselName": "KM SABUK NUSANTARA 48",
+   "installationDate": "2023-07-31",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 37,
+   "vesselName": "KFC JETLINER",
+   "installationDate": "2023-08-14",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 38,
+   "vesselName": "KM EGON",
+   "installationDate": "2023-07-17",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 39,
+   "vesselName": "KM LABOBAR",
+   "installationDate": "2023-08-18",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  },
+  {
+   "number": 40,
+   "vesselName": "KM LAWIT",
+   "installationDate": "2023-09-04",
+   "pks": true,
+   "event": "",
+   "operator": "PELNI"
+  }
+ ],
+ "radar": [
+  {
+   "name": "HF Radar",
+   "province": "Jawa Timur",
+   "district": "Kalipuro",
+   "village": "Klatak",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Banyuwangi",
+   "manufacturer": "CODAR",
+   "condition": "GOOD",
+   "procurementYear": 2018,
+   "siteCode": "WARU",
+   "location": "Selat Bali 1",
+   "frequency": "26.275 MHz",
+   "radarType": "Monopole",
+   "purpose": "Jalur Pelayaran",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "RM",
+   "rangeCategory": "Short Range",
+   "landStatus": ""
+  },
+  {
+   "name": "HF Radar",
+   "province": "Jawa Timur",
+   "district": "Banyuwangi",
+   "village": "Kampungmandar",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Banyuwangi",
+   "manufacturer": "CODAR",
+   "condition": "NEEDS_ATTENTION",
+   "procurementYear": 2018,
+   "siteCode": "BOOM",
+   "location": "Selat Bali 2",
+   "frequency": "26.275 MHz",
+   "radarType": "Monopole",
+   "purpose": "Jalur Pelayaran",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "RM",
+   "rangeCategory": "Short Range",
+   "landStatus": ""
+  },
+  {
+   "name": "HF Radar",
+   "province": "Nusa Tenggara Timur",
+   "district": "Komodo",
+   "village": "Labuan Bajo",
+   "responsibleUnit": "Stasiun Meteorologi Kelas IV Komodo Manggarai Barat Labuan Bajo",
+   "manufacturer": "CODAR",
+   "condition": "GOOD",
+   "procurementYear": 2018,
+   "siteCode": "KARA",
+   "location": "Labuan Bajo 1",
+   "frequency": "13.385 MHz",
+   "radarType": "Monopole",
+   "purpose": "Jalur Pelayaran",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "RM",
+   "rangeCategory": "Medium Range",
+   "landStatus": ""
+  },
+  {
+   "name": "HF Radar",
+   "province": "Nusa Tenggara Timur",
+   "district": "Komodo",
+   "village": "Pulau Gili Lawalaut",
+   "responsibleUnit": "Stasiun Meteorologi Kelas IV Komodo Manggarai Barat Labuan Bajo",
+   "manufacturer": "CODAR",
+   "condition": "GOOD",
+   "procurementYear": 2018,
+   "siteCode": "LAWA",
+   "location": "Labuan Bajo 2",
+   "frequency": "13.385 MHz",
+   "radarType": "Monopole",
+   "purpose": "Jalur Pelayaran",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "RM",
+   "rangeCategory": "Medium Range",
+   "landStatus": ""
+  },
+  {
+   "name": "HF Radar",
+   "province": "Bali",
+   "district": "Karangasem",
+   "village": "Seraya",
+   "responsibleUnit": "Balai Besar Meteorologi Klimatologi dan Geofisika Wilayah III Denpasar",
+   "manufacturer": "CODAR",
+   "condition": "NEEDS_ATTENTION",
+   "procurementYear": 2022,
+   "siteCode": "SERA",
+   "location": "Selat Lombok 1",
+   "frequency": "26.275 MHz",
+   "radarType": "Monopole",
+   "purpose": "Jalur Pelayaran",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "Short Range",
+   "landStatus": ""
+  },
+  {
+   "name": "HF Radar",
+   "province": "Bali",
+   "district": "Manggis",
+   "village": "Antiga Kelod",
+   "responsibleUnit": "Balai Besar Meteorologi Klimatologi dan Geofisika Wilayah III Denpasar",
+   "manufacturer": "CODAR",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "siteCode": "TIGA",
+   "location": "Selat Lombok 2",
+   "frequency": "26.275 MHz",
+   "radarType": "Monopole",
+   "purpose": "Jalur Pelayaran",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "Short Range",
+   "landStatus": ""
+  },
+  {
+   "name": "HF Radar",
+   "province": "Banten",
+   "district": "Citangkil",
+   "village": "Samangraya (Krakatau Daya Listrik)",
+   "responsibleUnit": "Stasiun Meteorologi Maritim Kelas I Serang",
+   "manufacturer": "CODAR",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "siteCode": "DALI",
+   "location": "Selat Sunda 1",
+   "frequency": "26.275 MHz",
+   "radarType": "Monopole",
+   "purpose": "Jalur Pelayaran",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "Short Range",
+   "landStatus": "PKS"
+  },
+  {
+   "name": "HF Radar",
+   "province": "Banten",
+   "district": "Pulorida merak",
+   "village": "Lebakgede",
+   "responsibleUnit": "Stasiun Meteorologi Maritim Kelas I Serang",
+   "manufacturer": "CODAR",
+   "condition": "GOOD",
+   "procurementYear": 2022,
+   "siteCode": "BATU",
+   "location": "Selat Sunda 2",
+   "frequency": "26.275 MHz",
+   "radarType": "Monopole",
+   "purpose": "Jalur Pelayaran",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "Short Range",
+   "landStatus": "PKS"
+  },
+  {
+   "name": "X-Band Radar",
+   "province": "Kepulauan Riau",
+   "district": "Batu Ampar",
+   "village": "Batu Merah",
+   "responsibleUnit": "Stasiun Meteorologi Kelas I Hangnadim Batam",
+   "manufacturer": "RUTTER",
+   "condition": "GOOD",
+   "procurementYear": 2025,
+   "siteCode": "BMKG-BTM",
+   "location": "Pelabuhan Batu Ampar Batam",
+   "frequency": "9410 MHZ + 30 MHz",
+   "radarType": "X-Band",
+   "purpose": "Pelabuhan",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman SBSN",
+   "rangeCategory": "Short-Range",
+   "landStatus": "PKS"
+  },
+  {
+   "name": "X-Band Radar",
+   "province": "Sumatera Utara",
+   "district": "Belawan",
+   "village": "Bagan Deli",
+   "responsibleUnit": "Stasiun Meteorologi Kelas I Maritim Belawan",
+   "manufacturer": "RUTTER",
+   "condition": "GOOD",
+   "procurementYear": 2025,
+   "siteCode": "BMKG-BLW",
+   "location": "Pelabuhan Belawan",
+   "frequency": "9410 MHZ + 30 MHz",
+   "radarType": "X-Band",
+   "purpose": "Pelabuhan",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman SBSN",
+   "rangeCategory": "Short-Range",
+   "landStatus": "Lahan BMKG"
+  },
+  {
+   "name": "X-Band Radar",
+   "province": "Sumatera Barat",
+   "district": "Padang Selatan",
+   "village": "Bungus Barat",
+   "responsibleUnit": "Stasiun Meteorologi Kelas III Maritim Teluk Bayur",
+   "manufacturer": "RUTTER",
+   "condition": "GOOD",
+   "procurementYear": 2025,
+   "siteCode": "BMKG-TBY",
+   "location": "Distrik Navigasi Kelas II Padang",
+   "frequency": "9410 MHZ + 30 MHz",
+   "radarType": "X-Band",
+   "purpose": "Pelabuhan",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman SBSN",
+   "rangeCategory": "Short-Range",
+   "landStatus": "PKS"
+  },
+  {
+   "name": "HF Radar Array AOI 5 Yogyakarta - Pantai Glagah",
+   "province": "Yogyakarta",
+   "district": "",
+   "village": "",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Yogyakarta",
+   "manufacturer": "HELSEL",
+   "condition": "GOOD",
+   "procurementYear": 2026,
+   "siteCode": "",
+   "location": "",
+   "frequency": "",
+   "radarType": "Array",
+   "purpose": "",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "",
+   "landStatus": "Pinjam Pakai Lahan/Surat Izin"
+  },
+  {
+   "name": "HF Radar Array AOI 5 Yogyakarta - Pantai Pandan",
+   "province": "Yogyakarta",
+   "district": "",
+   "village": "",
+   "responsibleUnit": "Stasiun Meteorologi Kelas II Yogyakarta",
+   "manufacturer": "HELSEL",
+   "condition": "GOOD",
+   "procurementYear": 2026,
+   "siteCode": "",
+   "location": "",
+   "frequency": "",
+   "radarType": "Array",
+   "purpose": "",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "",
+   "landStatus": "Pinjam Pakai Lahan/Surat Izin"
+  },
+  {
+   "name": "HF Radar Array AOI 1 Sunda Strait - Tanjung Lesung",
+   "province": "Banten",
+   "district": "",
+   "village": "",
+   "responsibleUnit": "Stasiun Meteorologi Kelas I Maritim Merak - Cilegon",
+   "manufacturer": "HELSEL",
+   "condition": "GOOD",
+   "procurementYear": 2026,
+   "siteCode": "",
+   "location": "",
+   "frequency": "",
+   "radarType": "Array",
+   "purpose": "",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "",
+   "landStatus": "PKS"
+  },
+  {
+   "name": "HF Radar Array AOI 1 Sunda Strait - Carita",
+   "province": "Banten",
+   "district": "",
+   "village": "",
+   "responsibleUnit": "Stasiun Meteorologi Kelas I Maritim Merak - Cilegon",
+   "manufacturer": "HELSEL",
+   "condition": "GOOD",
+   "procurementYear": 2026,
+   "siteCode": "",
+   "location": "",
+   "frequency": "",
+   "radarType": "Array",
+   "purpose": "",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "",
+   "landStatus": "PKS"
+  },
+  {
+   "name": "HF Radar Array AOI 1 West Sumatra - Al-Hakim",
+   "province": "Sumatra Barat",
+   "district": "",
+   "village": "",
+   "responsibleUnit": "Stasiun Geofisika Kelas I Padang Panjang",
+   "manufacturer": "HELSEL",
+   "condition": "GOOD",
+   "procurementYear": 2026,
+   "siteCode": "",
+   "location": "",
+   "frequency": "",
+   "radarType": "Array",
+   "purpose": "",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "",
+   "landStatus": "Pinjam Pakai Lahan/Surat Izin"
+  },
+  {
+   "name": "HF Radar Array AOI 1 West Sumatra - Annas",
+   "province": "Sumatra Barat",
+   "district": "",
+   "village": "",
+   "responsibleUnit": "Stasiun Geofisika Kelas I Padang Panjang",
+   "manufacturer": "HELSEL",
+   "condition": "GOOD",
+   "procurementYear": 2026,
+   "siteCode": "",
+   "location": "",
+   "frequency": "",
+   "radarType": "Array",
+   "purpose": "",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "",
+   "landStatus": "Pinjam Pakai Lahan/Surat Izin"
+  },
+  {
+   "name": "HF Radar Array Natuna AOI 3 - Teluk Betung",
+   "province": "Kep. Riau",
+   "district": "",
+   "village": "",
+   "responsibleUnit": "",
+   "manufacturer": "HELSEL",
+   "condition": "",
+   "procurementYear": 2026,
+   "siteCode": "",
+   "location": "",
+   "frequency": "",
+   "radarType": "Array",
+   "purpose": "",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "",
+   "landStatus": ""
+  },
+  {
+   "name": "HF Radar Array Natuna AOI 3- Tanjung",
+   "province": "Kep. Riau",
+   "district": "",
+   "village": "",
+   "responsibleUnit": "",
+   "manufacturer": "HELSEL",
+   "condition": "",
+   "procurementYear": 2026,
+   "siteCode": "",
+   "location": "",
+   "frequency": "",
+   "radarType": "Array",
+   "purpose": "",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "",
+   "landStatus": ""
+  },
+  {
+   "name": "HF Radar Array Aceh AOI 9 - Lamteugoh",
+   "province": "Aceh",
+   "district": "",
+   "village": "",
+   "responsibleUnit": "",
+   "manufacturer": "HELSEL",
+   "condition": "",
+   "procurementYear": 2026,
+   "siteCode": "",
+   "location": "",
+   "frequency": "",
+   "radarType": "Array",
+   "purpose": "",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "",
+   "landStatus": ""
+  },
+  {
+   "name": "HF Radar Array Aceh AOI 9- Ujung Batee",
+   "province": "Aceh",
+   "district": "",
+   "village": "",
+   "responsibleUnit": "",
+   "manufacturer": "HELSEL",
+   "condition": "",
+   "procurementYear": 2026,
+   "siteCode": "",
+   "location": "",
+   "frequency": "",
+   "radarType": "Array",
+   "purpose": "",
+   "equipmentStatus": "Eksisting",
+   "fundingSource": "Pinjaman LN",
+   "rangeCategory": "",
+   "landStatus": ""
+  }
+ ],
+ "floats": [
+  {
+   "code": "FIMKSR2205001",
+   "name": "FLOAT OCEAN 300534060012770",
+   "imei": "300534060012770",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIMKSR2205002",
+   "name": "FLOAT OCEAN 300534060318860",
+   "imei": "300534060318860",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIWBND2203001",
+   "name": "FLOAT OCEAN 300534060119350",
+   "imei": "300534060119350",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIBNDA2203002",
+   "name": "FLOAT OCEAN 300534060010440",
+   "imei": "300534060010440",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIBNDA2203001",
+   "name": "FLOAT OCEAN 300534060903640",
+   "imei": "300534060903640",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIMKSR2211004",
+   "name": "FLOAT OCEAN 300534063114680",
+   "imei": "300534063114680",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIMKSR2211005",
+   "name": "FLOAT OCEAN 300534063310520",
+   "imei": "300534063310520",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIMKSR2211006",
+   "name": "FLOAT OCEAN 300534063319470",
+   "imei": "300534063319470",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIBNDA2211003",
+   "name": "FLOAT OCEAN 300534063310170",
+   "imei": "300534063310170",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIBNDA2211004",
+   "name": "FLOAT OCEAN 300534063315520",
+   "imei": "300534063315520",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIBNDA2211005",
+   "name": "FLOAT OCEAN 300534063314530",
+   "imei": "300534063314530",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIBNDA2211006",
+   "name": "FLOAT OCEAN 300534063310130",
+   "imei": "300534063310130",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIBNDA2211007",
+   "name": "FLOAT OCEAN 300534063312490",
+   "imei": "300534063312490",
+   "deploymentYear": 2022,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIFLRS2304001",
+   "name": "FLOAT OCEAN 300534063316140",
+   "imei": "300534063316140",
+   "deploymentYear": 2023,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIMLKU2403001",
+   "name": "FLOAT OCEAN 300534064000480",
+   "imei": "300534064000480",
+   "deploymentYear": 2024,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FICLBS2304001",
+   "name": "FLOAT OCEAN 300534064104090",
+   "imei": "300534064104090",
+   "deploymentYear": 2024,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIMKSR2405007",
+   "name": "FLOAT OCEAN 300534064106150",
+   "imei": "300534064106150",
+   "deploymentYear": 2024,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIMKSR2405008",
+   "name": "FLOAT OCEAN 300534064008470",
+   "imei": "300534064008470",
+   "deploymentYear": 2024,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIBNDA2406008",
+   "name": "FLOAT OCEAN 300534064109100",
+   "imei": "300534064109100",
+   "deploymentYear": 2024,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIBNDA2406009",
+   "name": "FLOAT OCEAN 300534064009450",
+   "imei": "300534064009450",
+   "deploymentYear": 2024,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIBNDA2406010",
+   "name": "FLOAT OCEAN 300534063313500",
+   "imei": "300534063313500",
+   "deploymentYear": 2024,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIWSMT2408001",
+   "name": "FLOAT OCEAN 300534064005500",
+   "imei": "300534064005500",
+   "deploymentYear": 2024,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIBNDA2409011",
+   "name": "FLOAT OCEAN 300534064108150",
+   "imei": "300534064108150",
+   "deploymentYear": 2024,
+   "manufacturer": "NKE"
+  },
+  {
+   "code": "FIMLKU2410002",
+   "name": "FLOAT OCEAN 300534064008540",
+   "imei": "300534064008540",
+   "deploymentYear": 2024,
+   "manufacturer": "NKE"
+  }
+ ],
+ "vawsContacts": {
+  "1": [
+   {
+    "name": "RO Totok",
+    "phone": "+62 812-3001-4425",
+    "area": "",
+    "vessel": "KM Gunung Dempo"
+   }
+  ],
+  "2": [
+   {
+    "name": "Harry RO",
+    "phone": "+62 812-3441-525",
+    "area": "",
+    "vessel": "KM Leuser"
+   }
+  ],
+  "3": [
+   {
+    "name": "2nd Officer Fajri",
+    "phone": "+62 812-1002-1981",
+    "area": "DLU Surabaya",
+    "vessel": "KM Dharma Ferry VII"
+   },
+   {
+    "name": "2nd Officer Maulana",
+    "phone": "+62 857-4024-6200",
+    "area": "",
+    "vessel": ""
+   }
+  ],
+  "4": [
+   {
+    "name": "Markonis Rahmat",
+    "phone": "+62 822-2053-2494",
+    "area": "",
+    "vessel": "KM Kirana"
+   }
+  ],
+  "5": [
+   {
+    "name": "Mujianto RO2",
+    "phone": "+62 813-5340-2006",
+    "area": "",
+    "vessel": "KM Sinabung"
+   }
+  ],
+  "6": [
+   {
+    "name": "Moch Sulistyo Hadi",
+    "phone": "+62 813-7210-9107",
+    "area": "DLU Semarang",
+    "vessel": "KM Kirana I (Burned)"
+   }
+  ],
+  "7": [
+   {
+    "name": "Hikmah",
+    "phone": "+62 812-1430-2248",
+    "area": "DLU Surabaya",
+    "vessel": "KM Dharma Rucitra VII"
+   }
+  ],
+  "8": [
+   {
+    "name": "2nd Officer Samsu",
+    "phone": "+62 822-1616-9515",
+    "area": "",
+    "vessel": "KM Dharma Kencana IX"
+   }
+  ],
+  "9": [
+   {
+    "name": "Capt Suwendi",
+    "phone": "+62 821-2739-5006",
+    "area": "ASDP Bitung",
+    "vessel": "KMP Labuhan Haji"
+   }
+  ],
+  "10": [
+   {
+    "name": "1st officer Nurhuda",
+    "phone": "+62 813-3625-4443",
+    "area": "",
+    "vessel": "KM Dharma Kartika III"
+   }
+  ],
+  "11": [
+   {
+    "name": "Rahmat RO",
+    "phone": "+62 822-2053-2494",
+    "area": "DLU Surabaya",
+    "vessel": "KM Dharma Kartika IX"
+   }
+  ],
+  "12": [
+   {
+    "name": "Rahadian RO",
+    "phone": "+62 822-4458-9830",
+    "area": "",
+    "vessel": "KM Perdana Nusantara"
+   },
+   {
+    "name": "Mislan Tuto 2ndO",
+    "phone": "+62 822-5870-7942",
+    "area": "",
+    "vessel": "KM Perdana Nusantara"
+   },
+   {
+    "name": "Taufan CO",
+    "phone": "+62 822-3333-2071",
+    "area": "",
+    "vessel": "KM Perdana Nusantara"
+   },
+   {
+    "name": "Fajar Yunianto Capt",
+    "phone": "+62 852-5722-6704",
+    "area": "",
+    "vessel": "KM Perdana Nusantara"
+   }
+  ],
+  "13": [
+   {
+    "name": "Heru Hartono",
+    "phone": "+62 813-3139-5176",
+    "area": "",
+    "vessel": "KM Kirana VII"
+   }
+  ],
+  "14": [
+   {
+    "name": "3rd officer Arisin",
+    "phone": "+62 812-4420-0224",
+    "area": "",
+    "vessel": "KM Wicitra Dharma I"
+   }
+  ],
+  "15": [
+   {
+    "name": "Septian",
+    "phone": "+62 856-0876-9055",
+    "area": "DLU Surabaya",
+    "vessel": "KM Kirana III"
+   }
+  ],
+  "16": [
+   {
+    "name": "Amzad Hapri Quiliem 1st",
+    "phone": "+62 812-4831-1983",
+    "area": "ASDP Bitung",
+    "vessel": "KMP Dalente Woba"
+   },
+   {
+    "name": "Junaidy Sangaji 2nd O",
+    "phone": "+62 812-4015-4953",
+    "area": "",
+    "vessel": ""
+   },
+   {
+    "name": "Sabri 3rd O",
+    "phone": "+62 823-4836-3881",
+    "area": "",
+    "vessel": ""
+   }
+  ],
+  "17": [
+   {
+    "name": "Radio officer Dony",
+    "phone": "+62 831-2939-5111",
+    "area": "",
+    "vessel": "KM Dharma Ferry 3"
+   }
+  ],
+  "18": [
+   {
+    "name": "Tri Joko",
+    "phone": "+62 838-4984-0226",
+    "area": "DLU Semarang",
+    "vessel": "KM Dharma Rucitra 9"
+   }
+  ],
+  "19": [
+   {
+    "name": "Agung Sulistyo",
+    "phone": "+62 856-4109-9364",
+    "area": "",
+    "vessel": "KM Awu"
+   }
+  ],
+  "20": [
+   {
+    "name": "Capt Abas",
+    "phone": "+62 812-8220-0362",
+    "area": "",
+    "vessel": "KM Bahtera Nusantara 02"
+   },
+   {
+    "name": "Abdullah Marabessy",
+    "phone": "082337377752, 081344533667, 08114794422",
+    "area": "",
+    "vessel": ""
+   }
+  ],
+  "21": [
+   {
+    "name": "Capt Erwin Erfan",
+    "phone": "+62 823-4238-4288",
+    "area": "",
+    "vessel": "KMP Madani"
+   }
+  ],
+  "22": [
+   {
+    "name": "Ajie Dwi",
+    "phone": "+62 821-3850-4502",
+    "area": "DLU Semarang",
+    "vessel": "KM Dharma Ferry 2"
+   }
+  ],
+  "24": [
+   {
+    "name": "Stiawan",
+    "phone": "+62 812-3878-0588",
+    "area": "DLU Semarang",
+    "vessel": "KM Dharma Kartika VII"
+   }
+  ],
+  "25": [
+   {
+    "name": "Anton",
+    "phone": "+62 823-3294-7654",
+    "area": "DLU Surabaya",
+    "vessel": "KM Dharma Kencana VII"
+   }
+  ],
+  "26": [
+   {
+    "name": "Agus",
+    "phone": "+62 813-3989-0914",
+    "area": "",
+    "vessel": "KM Legundi"
+   }
+  ],
+  "27": [
+   {
+    "name": "Farid",
+    "phone": "+62 81360600631",
+    "area": "",
+    "vessel": "KMP Aceh Hebat 1"
+   }
+  ],
+  "28": [
+   {
+    "name": "Handoyo",
+    "phone": "+62 852-5161-7352",
+    "area": "",
+    "vessel": "KM Umsini"
+   },
+   {
+    "name": "kadir",
+    "phone": "+62 812-1646-0886",
+    "area": "",
+    "vessel": "KM Kelud"
+   }
+  ],
+  "29": [
+   {
+    "name": "Budi Prastowo RO",
+    "phone": "+62 812-3444-0096",
+    "area": "",
+    "vessel": "KM Lambelu"
+   }
+  ],
+  "30": [
+   {
+    "name": "Rudi C/O",
+    "phone": "+62 821-9990-5329",
+    "area": "",
+    "vessel": "KMP Wayangan"
+   }
+  ],
+  "31": [
+   {
+    "name": "Raka 2nd O",
+    "phone": "+62 813-9375-7384",
+    "area": "",
+    "vessel": "KM Pangrango"
+   }
+  ],
+  "32": [
+   {
+    "name": "Ro 2 Km Sirimau Lutfi",
+    "phone": "+62 822-4485-5630",
+    "area": "",
+    "vessel": "KM Sirimau"
+   }
+  ],
+  "33": [
+   {
+    "name": "Deni",
+    "phone": "+62 813-3069-5747",
+    "area": "",
+    "vessel": "KM Bukit Raya"
+   },
+   {
+    "name": "Ro Nugroho",
+    "phone": "+62 813-3104-3249",
+    "area": "",
+    "vessel": ""
+   }
+  ],
+  "34": [
+   {
+    "name": "Markonis Kadir",
+    "phone": "+62 812-1646-0886",
+    "area": "",
+    "vessel": "KM Dorolonda"
+   }
+  ],
+  "35": [
+   {
+    "name": "Septian 2nd O",
+    "phone": "+62 813-8006-6412",
+    "area": "",
+    "vessel": "KM Wilis"
+   },
+   {
+    "name": "HARIANTO Mualim",
+    "phone": "+62 853-4009-5261",
+    "area": "",
+    "vessel": ""
+   }
+  ],
+  "36": [
+   {
+    "name": "Capt Samuel",
+    "phone": "+62 821-9119-6605",
+    "area": "",
+    "vessel": "KM Sabuk Nusantara 48"
+   },
+   {
+    "name": "2nd O Al Rijal",
+    "phone": "+62 822-5752-3476",
+    "area": "",
+    "vessel": ""
+   },
+   {
+    "name": "Putra Mualim",
+    "phone": "6282349337394",
+    "area": "",
+    "vessel": ""
+   }
+  ],
+  "37": [
+   {
+    "name": "Ro Km Jetliner Sunudi",
+    "phone": "+62 821-2345-2363",
+    "area": "",
+    "vessel": "KFC Jetliner"
+   }
+  ],
+  "38": [
+   {
+    "name": "Ro Km Egon Prayogi",
+    "phone": "+62 813-3073-5456",
+    "area": "",
+    "vessel": "KM Egon"
+   },
+   {
+    "name": "Ro Km Egon Mujianto",
+    "phone": "+62 813-5340-2006",
+    "area": "",
+    "vessel": "KM Egon"
+   }
+  ],
+  "39": [
+   {
+    "name": "Ro 1 Hari S",
+    "phone": "+62 812-1661-9806",
+    "area": "",
+    "vessel": "KM Labobar"
+   },
+   {
+    "name": "Ro Sulasno",
+    "phone": "+62 812-8842-1332",
+    "area": "",
+    "vessel": ""
+   }
+  ],
+  "40": [
+   {
+    "name": "Markonis Yusuf",
+    "phone": "+62 812-2522-3833",
+    "area": "",
+    "vessel": "KM Lawit"
+   },
+   {
+    "name": "Imam wahyudi",
+    "phone": "+62 813-1096-9999",
+    "area": "",
+    "vessel": "KM Lawit"
+   }
+  ]
+ },
+ "operatorOffices": [
+  {
+   "name": "Mas Decky",
+   "phone": "+62 821-3655-1937",
+   "area": "DLU Surabaya"
+  },
+  {
+   "name": "Mas Kudo",
+   "phone": "+62 823-1916-9843",
+   "area": "DLU Surabaya"
+  },
+  {
+   "name": "Pak Pras",
+   "phone": "+62 812-4970-4582",
+   "area": "DLU Semarang"
+  },
+  {
+   "name": "Mas Anurogo",
+   "phone": "+62 813-2636-1208",
+   "area": "DLU Semarang"
+  },
+  {
+   "name": "Pak Bayu",
+   "phone": "+62 838-0259-5521",
+   "area": "DLU Parepare"
+  },
+  {
+   "name": "Pak Tegar",
+   "phone": "+62 813-2985-1152",
+   "area": "DLU Makassar"
+  }
+ ]
+}

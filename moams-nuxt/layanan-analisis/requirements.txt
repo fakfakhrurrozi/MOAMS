@@ -1,0 +1,8 @@
+fastapi==0.162.0
+uvicorn==0.54.0
+matplotlib==3.11.2
+python-docx==1.2.0
+copernicusmarine==2.5.0
+paramiko==3.5.1
+scipy==1.18.1
+h5py==3.16.0

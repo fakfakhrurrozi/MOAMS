@@ -1,0 +1,12 @@
+.nuxt
+.output
+node_modules
+.env
+server/data/moams-data.json
+*.log
+
+# Layanan Python: lingkungan dan data lokal
+.venv/
+__pycache__/
+.pytest_cache/
+layanan-*/data/
