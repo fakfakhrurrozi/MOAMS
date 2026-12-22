@@ -432,9 +432,9 @@ Catatan:
 ## 7. Akun Development Saat Ini
 
 ```text
-Username: observasi
-Password: Observasi@2026
-Role: Superadmin
+Username: 
+Password: 
+Role: 
 ```
 
 Catatan:
@@ -726,16 +726,16 @@ Cadangan versi sebelumnya disimpan sebagai
 Berikut akses VM yang pernah digunakan untuk deployment MOAMS:
 
 ```text
-Hostname      : vm-observasi
-IP VM         : 10.202.55.33
-IP Tailscale  : 100.81.60.113
-Port SSH      : 22
-Username      : bmkg_obs
-Password      : Bmkg@123
-OS            : Ubuntu Server 24.04 LTS
-CPU           : 16 vCPU
-RAM           : 16 GB
-Storage       : 100 GB
+Hostname      : 
+IP VM         : 
+IP Tailscale  : 
+Port SSH      : 
+Username      : 
+Password      : 
+OS            : 
+CPU           : 
+RAM           : 
+Storage       : 
 ```
 
 Penting:
