@@ -44,8 +44,8 @@ http://127.0.0.1:3010/
 
 ## Login Development
 
-- Username: `observasi`
-- Password: `Observasi@2026`
+- Username: ``
+- Password: ``
 - Role: `Superadmin`
 
 ## Import Daftar Aloptama
