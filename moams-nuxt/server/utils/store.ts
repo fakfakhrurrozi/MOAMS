@@ -264,16 +264,18 @@ function seedData(): MoamsData {
         createdAt: daysFromNow(-12)
       }
     ],
-    users: [
-      {
-        username: '',
-        passwordHash: hashPassword(''),
-        name: '',
-        role: '',
-        active: true,
-        createdAt: '2026-01-01T00:00:00.000Z'
-      }
-    ],
+        users: process.env.NUXT_INITIAL_ADMIN_USERNAME && process.env.NUXT_INITIAL_ADMIN_PASSWORD
+      ? [
+          {
+            username: process.env.NUXT_INITIAL_ADMIN_USERNAME,
+            passwordHash: hashPassword(process.env.NUXT_INITIAL_ADMIN_PASSWORD),
+            name: 'Superadmin MOAMS',
+            role: 'SUPERADMIN',
+            active: true,
+            createdAt: '2026-01-01T00:00:00.000Z'
+          }
+        ]
+      : [],
     operationalStatusLogs: [],
     catalogs: mergeCatalogs()
   }
