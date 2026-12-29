@@ -266,10 +266,10 @@ function seedData(): MoamsData {
     ],
     users: [
       {
-        username: 'observasi',
-        passwordHash: hashPassword('Observasi@2026'),
-        name: 'Superadmin MOAMS',
-        role: 'SUPERADMIN',
+        username: '',
+        passwordHash: hashPassword(''),
+        name: '',
+        role: '',
         active: true,
         createdAt: '2026-01-01T00:00:00.000Z'
       }
